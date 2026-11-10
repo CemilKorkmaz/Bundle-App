@@ -114,6 +114,15 @@ def prepare(app):
             text = re.sub(r'(compileOptions\s*\{)', r'\1\n        coreLibraryDesugaringEnabled true', text, count=1)
             gradle.write_text(text)
             fixes.append({'file': str(gradle.relative_to(dest)), 'fix': 'Enable desugaring'})
+    root_gradle = dest / 'android/build.gradle'
+    if root_gradle.exists():
+        text = root_gradle.read_text()
+        # The template's global 1.8 override breaks plugins targeting Java 11/17.
+        # Preserve each plugin's own, matching Java/Kotlin target configuration.
+        text, count = re.subn(r'^\s*jvmTarget\s*=\s*[\'\"]1\.8[\'\"]\s*$', '', text, flags=re.M)
+        if count:
+            root_gradle.write_text(text)
+            fixes.append({'file': 'android/build.gradle', 'fix': 'Remove incompatible global Kotlin 1.8 override'})
     properties = dest / 'android/gradle.properties'
     text = properties.read_text() if properties.exists() else ''
     settings = {'org.gradle.jvmargs': '-Xmx4G -XX:MaxMetaspaceSize=1G -XX:+HeapDumpOnOutOfMemoryError', 'org.gradle.workers.max': '2', 'kotlin.compiler.execution.strategy': 'in-process', 'android.enableJetifier': 'false'}
@@ -139,7 +148,7 @@ def build(app):
     logs.mkdir(exist_ok=True)
     apk = dest / (app['id'] + '.apk')
     apk.unlink(missing_ok=True)
-    status = {'app': app['id'], 'apk': None, 'device_tested': False, 'stages': {}}
+    status = {'source_commit': os.environ.get('GITHUB_SHA'), 'app': app['id'], 'apk': None, 'device_tested': False, 'stages': {}}
     def stage(name, command):
         print(name, flush=True)
         with (logs / (name + '.log')).open('w') as log:
@@ -174,7 +183,7 @@ def main():
     parser.add_argument('command', choices=['list', 'prepare', 'build'])
     parser.add_argument('--app', default='all')
     args = parser.parse_args()
-    apps = [a for a in discover() if args.app in ('all', a['id'])]
+    apps = [a for a in discover() if args.app == 'all' or a['id'] in args.app.split(',')]
     if not apps:
         parser.error('Unknown app')
     if args.command == 'list':

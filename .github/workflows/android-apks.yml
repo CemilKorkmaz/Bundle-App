@@ -4,8 +4,17 @@ on:
     branches: [arena/eaa45d21-bundle-app]
     paths: ['tools/**', '.github/workflows/android-apks.yml']
   workflow_dispatch:
+    inputs:
+      app:
+        description: 'all or comma-separated app IDs'
+        default: all
+        type: string
+      release:
+        description: 'Existing test release tag, or empty for a new release'
+        default: ''
+        type: string
 concurrency:
-  group: bundle-apks-${{ github.ref }}
+  group: bundle-apks-${{ github.ref }}-${{ inputs.app || 'all' }}
   cancel-in-progress: true
 permissions:
   contents: write
@@ -17,12 +26,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: matrix
-        run: echo "apps=$(python3 tools/android.py list)" >> "$GITHUB_OUTPUT"
+        env:
+          APP: ${{ inputs.app || 'all' }}
+        run: echo "apps=$(python3 tools/android.py list --app "$APP")" >> "$GITHUB_OUTPUT"
       - name: Create test APK download page
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ inputs.release || format('test-apks-{0}', github.run_id) }}
         run: |
-          gh release create "test-apks-${{ github.run_id }}" --target "${{ github.sha }}" --prerelease --title "Android test APKs (${{ github.run_id }})" --notes "Test APKs built from the bundled templates. APKs are release-mode, test-key-signed and have not been tested on a device. Each ZIP contains the application's own folder, APK and validation logs. Build failures do not produce APKs."
+          gh release view "$RELEASE" >/dev/null 2>&1 || gh release create "$RELEASE" --target "${{ github.sha }}" --prerelease --title "Android test APKs (${{ github.run_id }})" --notes "Test APKs built from the bundled templates. APKs are release-mode, test-key-signed and have not been tested on a device. Each ZIP contains the application's own folder, APK and validation logs. Build failures do not produce APKs."
   build:
     needs: discover
     runs-on: ubuntu-22.04
@@ -62,11 +74,12 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ inputs.release || format('test-apks-{0}', github.run_id) }}
           APP: ${{ matrix.app }}
         run: |
           if [ -f "apps/$APP/$APP.apk" ]; then
             cd apps
             zip -q -r "../$APP.zip" "$APP/$APP.apk" "$APP/validation" "$APP/applied-fixes.json"
             cd ..
-            gh release upload "test-apks-${{ github.run_id }}" "apps/$APP/$APP.apk" "$APP.zip" --clobber
+            gh release upload "$RELEASE" "apps/$APP/$APP.apk" "$APP.zip" --clobber
           fi
