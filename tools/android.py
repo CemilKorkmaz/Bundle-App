@@ -88,7 +88,7 @@ def prepare(app):
             fixes.append({'file': str(path.relative_to(dest)), 'old': uri, 'new': new})
             return match[1] + new + match[3]
         updated = IMPORT.sub(repair, text)
-        for prop, old, new in [('dialogTheme', 'DialogTheme', 'DialogThemeData'), ('cardTheme', 'CardTheme', 'CardThemeData'), ('tabBarTheme', 'TabBarTheme', 'TabBarThemeData')]:
+        for prop, old, new in [('dialogTheme', 'DialogTheme', 'DialogThemeData'), ('cardTheme', 'CardTheme', 'CardThemeData'), ('tabBarTheme', 'TabBarTheme', 'TabBarThemeData'), ('bottomAppBarTheme', 'BottomAppBarTheme', 'BottomAppBarThemeData')]:
             updated, count = re.subn(r'(' + prop + r'\s*:\s*)(?:const\s+)?' + old + r'\(', r'\1' + new + '(', updated)
             if count:
                 fixes.append({'file': str(path.relative_to(dest)), 'fix': old + ' to ' + new})
@@ -125,6 +125,7 @@ def prepare(app):
             fixes.append({'file': 'android/build.gradle', 'fix': 'Remove incompatible global Kotlin 1.8 override'})
     properties = dest / 'android/gradle.properties'
     text = properties.read_text() if properties.exists() else ''
+    text = re.sub(r'^android\.enableR8=.*\n?', '', text, flags=re.M)
     settings = {'org.gradle.jvmargs': '-Xmx4G -XX:MaxMetaspaceSize=1G -XX:+HeapDumpOnOutOfMemoryError', 'org.gradle.workers.max': '2', 'kotlin.compiler.execution.strategy': 'in-process', 'android.enableJetifier': 'false'}
     for key, value in settings.items():
         text = re.sub(r'^' + re.escape(key) + r'=.*\n?', '', text, flags=re.M)
