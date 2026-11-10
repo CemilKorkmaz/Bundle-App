@@ -1,0 +1,60 @@
+name: Package all test APKs
+on:
+  push:
+    branches: [arena/eaa45d21-bundle-app]
+    paths: ['.github/workflows/package-apks.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE: test-apks-42905985977
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for final Home Service build
+        run: gh run watch 42912214396 --exit-status --interval 30
+      - name: Verify and download every application folder
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, json, os, pathlib, subprocess, sys, zipfile
+          sys.path.insert(0, 'tools')
+          import android
+          apps = android.discover()
+          tag = os.environ['RELEASE']
+          release = json.loads(subprocess.check_output(['gh', 'api', 'repos/CemilKorkmaz/Bundle-App/releases/tags/' + tag]))
+          assets = {asset['name']: asset for asset in release['assets']}
+          missing = [app['id'] for app in apps if app['id'] + '.apk' not in assets or app['id'] + '.zip' not in assets]
+          if missing:
+              raise SystemExit('Missing APK or ZIP: ' + ', '.join(missing))
+          target = pathlib.Path('.cache/apk-folders')
+          target.mkdir(parents=True, exist_ok=True)
+          def download(app):
+              name = app['id'] + '.zip'
+              subprocess.run(['gh', 'release', 'download', tag, '--pattern', name, '--dir', str(target)], check=True)
+              with zipfile.ZipFile(target / name) as archive:
+                  for member in archive.namelist():
+                      path = pathlib.PurePosixPath(member)
+                      if path.is_absolute() or '..' in path.parts:
+                          raise ValueError('Unsafe archive path')
+                  archive.extractall('all-apks/apps')
+              apk = pathlib.Path('all-apks/apps') / app['id'] / (app['id'] + '.apk')
+              if not apk.is_file() or apk.stat().st_size != assets[apk.name]['size']:
+                  raise ValueError('APK missing or wrong size: ' + app['id'])
+              print('Verified:', app['id'], flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              list(pool.map(download, apps))
+          manifest = {'count': len(apps), 'device_tested': False, 'release': release['html_url'],
+                      'apks': [{'id': app['id'], 'digest': assets[app['id'] + '.apk'].get('digest')} for app in apps]}
+          pathlib.Path('all-apks/manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+          pathlib.Path('all-apks/README.txt').write_text('37 Android test APKs. Each app folder contains its APK and validation logs. Release-mode, test-key-signed. Not device-tested. Not for store publication.\n')
+          PY
+      - name: Create one download containing all 37 app folders
+        run: |
+          cd all-apks
+          zip -q -r ../Bundle-App-37-test-APKs.zip .
+      - name: Publish the combined download
+        run: gh release upload "$RELEASE" Bundle-App-37-test-APKs.zip --clobber
