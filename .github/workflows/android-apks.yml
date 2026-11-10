@@ -22,14 +22,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "test-apks-${{ github.run_id }}" --target "${{ github.sha }}" --prerelease --title "Android test APKs (${{ github.run_id }})" --notes "Test APKs built from the bundled templates. APKs are debug-signed and have not been tested on a device. Each ZIP contains the application's own folder, APK and validation logs. Build failures do not produce APKs."
+          gh release create "test-apks-${{ github.run_id }}" --target "${{ github.sha }}" --prerelease --title "Android test APKs (${{ github.run_id }})" --notes "Test APKs built from the bundled templates. APKs are release-mode, test-key-signed and have not been tested on a device. Each ZIP contains the application's own folder, APK and validation logs. Build failures do not produce APKs."
   build:
     needs: discover
     runs-on: ubuntu-22.04
     timeout-minutes: 50
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 12
       matrix:
         app: ${{ fromJSON(needs.discover.outputs.apps) }}
     steps:

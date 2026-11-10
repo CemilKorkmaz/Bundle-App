@@ -88,6 +88,10 @@ def prepare(app):
             fixes.append({'file': str(path.relative_to(dest)), 'old': uri, 'new': new})
             return match[1] + new + match[3]
         updated = IMPORT.sub(repair, text)
+        for prop, old, new in [('dialogTheme', 'DialogTheme', 'DialogThemeData'), ('cardTheme', 'CardTheme', 'CardThemeData'), ('tabBarTheme', 'TabBarTheme', 'TabBarThemeData')]:
+            updated, count = re.subn(r'(' + prop + r'\s*:\s*)(?:const\s+)?' + old + r'\(', r'\1' + new + '(', updated)
+            if count:
+                fixes.append({'file': str(path.relative_to(dest)), 'fix': old + ' to ' + new})
         if updated != text:
             path.write_text(updated)
     manifest = dest / 'android/app/src/main/AndroidManifest.xml'
@@ -99,11 +103,25 @@ def prepare(app):
     gradle = dest / 'android/app/build.gradle'
     if gradle.exists():
         text = gradle.read_text()
+        text = re.sub(r'^(\s*compileSdk(?:Version)?\s*(?:=\s*)?)(?:flutter\.compileSdkVersion|\d+)', r'\g<1>36', text, flags=re.M)
+        # Give independently installable IDs to templates that share a package ID.
+        if app['id'].startswith(('cairo_grocery_', 'flutter_cairo_')) or app['id'] in {'home_service', 'service_hub_app._20_8zip'}:
+            suffix = '.bundle.' + re.sub(r'[^a-z0-9]', '', app['id'].lower())
+            text = re.sub(r'(applicationId\s*(?:=\s*)?[\'\"])([^\'\"]+)([\'\"])', lambda m: m[1] + m[2] + suffix + m[3], text)
+        gradle.write_text(text)
         active = '\n'.join(line for line in text.splitlines() if not line.strip().startswith('//'))
         if 'coreLibraryDesugaring ' in active and 'coreLibraryDesugaringEnabled' not in active:
             text = re.sub(r'(compileOptions\s*\{)', r'\1\n        coreLibraryDesugaringEnabled true', text, count=1)
             gradle.write_text(text)
             fixes.append({'file': str(gradle.relative_to(dest)), 'fix': 'Enable desugaring'})
+    properties = dest / 'android/gradle.properties'
+    text = properties.read_text() if properties.exists() else ''
+    settings = {'org.gradle.jvmargs': '-Xmx4G -XX:MaxMetaspaceSize=1G -XX:+HeapDumpOnOutOfMemoryError', 'org.gradle.workers.max': '2', 'kotlin.compiler.execution.strategy': 'in-process', 'android.enableJetifier': 'false'}
+    for key, value in settings.items():
+        text = re.sub(r'^' + re.escape(key) + r'=.*\n?', '', text, flags=re.M)
+        text = text.rstrip() + '\n' + key + '=' + value + '\n'
+    properties.write_text(text)
+    fixes.append({'file': 'android/gradle.properties', 'fix': 'Configure Gradle memory and modern AndroidX dependencies'})
     pubspec = dest / 'pubspec.yaml'
     text = pubspec.read_text()
     if 'assets/learn_programing.MP4' in text and (dest / 'assets/learn_programing.mp4').exists():
@@ -141,8 +159,8 @@ def build(app):
         stage('analyze', ['flutter', 'analyze', '--no-pub', '--no-fatal-infos', '--no-fatal-warnings'])
         if any((dest / 'test').rglob('*_test.dart')):
             stage('tests', ['flutter', 'test', '--no-pub'])
-        if stage('apk', ['flutter', 'build', 'apk', '--debug', '--no-pub']) == 0:
-            built = dest / 'build/app/outputs/flutter-apk/app-debug.apk'
+        if stage('apk', ['flutter', 'build', 'apk', '--release', '--no-tree-shake-icons', '--no-pub']) == 0:
+            built = dest / 'build/app/outputs/flutter-apk/app-release.apk'
             if built.is_file():
                 shutil.copy2(built, apk)
                 status['apk'] = apk.name
