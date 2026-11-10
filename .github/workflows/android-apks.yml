@@ -13,9 +13,6 @@ on:
         description: 'Existing test release tag, or empty for a new release'
         default: ''
         type: string
-concurrency:
-  group: bundle-apks-${{ github.ref }}-${{ inputs.app || 'all' }}
-  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
