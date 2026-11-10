@@ -137,6 +137,10 @@ def prepare(app):
     fixes.append({'file': 'android/gradle.properties', 'fix': 'Configure Gradle memory and modern AndroidX dependencies'})
     pubspec = dest / 'pubspec.yaml'
     text = pubspec.read_text()
+    if app['id'] == 'home_service':
+        text = text.replace('fluttertoast: ^8.2.8', 'fluttertoast: ^8.2.12')
+        pubspec.write_text(text)
+        fixes.append({'file': 'pubspec.yaml', 'fix': 'Use Flutter v2 embedding compatible fluttertoast'})
     if 'assets/learn_programing.MP4' in text and (dest / 'assets/learn_programing.mp4').exists():
         pubspec.write_text(text.replace('assets/learn_programing.MP4', 'assets/learn_programing.mp4'))
         fixes.append({'file': 'pubspec.yaml', 'fix': 'Video filename case'})
