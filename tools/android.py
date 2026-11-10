@@ -92,6 +92,9 @@ def prepare(app):
             updated, count = re.subn(r'(' + prop + r'\s*:\s*)(?:const\s+)?' + old + r'\(', r'\1' + new + '(', updated)
             if count:
                 fixes.append({'file': str(path.relative_to(dest)), 'fix': old + ' to ' + new})
+        if 'case ShowValueIndicator.always:' in updated and 'case ShowValueIndicator.onDrag:' not in updated:
+            updated = updated.replace('case ShowValueIndicator.always:', 'case ShowValueIndicator.onDrag:\n      case ShowValueIndicator.alwaysVisible:\n      case ShowValueIndicator.always:')
+            fixes.append({'file': str(path.relative_to(dest)), 'fix': 'Handle new slider indicator enum values'})
         if updated != text:
             path.write_text(updated)
     manifest = dest / 'android/app/src/main/AndroidManifest.xml'
