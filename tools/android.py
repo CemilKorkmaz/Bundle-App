@@ -9,7 +9,7 @@ import re
 import shutil
 import subprocess
 import zipfile
-from urllib.parse import unquote
+from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 IMPORT = re.compile(r'''^(\s*(?:import|export|part)\s+['"])([^'"]+)(['"])''', re.M)
@@ -165,6 +165,30 @@ def build(app):
             print(f'::error title={name}::{annotation}', flush=True)
         return code
     if stage('pub-get', ['flutter', 'pub', 'get']) == 0:
+        config = json.loads((dest / '.dart_tool/package_config.json').read_text())
+        for package in config['packages']:
+            if package['name'] != 'getwidget':
+                continue
+            uri = urlparse(package['rootUri'])
+            source = Path(unquote(uri.path)) if uri.scheme == 'file' else (dest / '.dart_tool' / unquote(package['rootUri'])).resolve()
+            appbar = source / 'lib/components/appbar/gf_appbar.dart'
+            old = 'final AppBarTheme appBarTheme = AppBarTheme.of(context);'
+            if appbar.is_file() and old in appbar.read_text():
+                # Keep the dependency and its license; patch only the incompatible
+                # Flutter 3.35 type in an app-local, reproducible vendor copy.
+                vendor = dest / 'vendor/getwidget'
+                shutil.copytree(source, vendor, dirs_exist_ok=True)
+                patched = vendor / 'lib/components/appbar/gf_appbar.dart'
+                patched.write_text(patched.read_text().replace(old, 'final AppBarThemeData appBarTheme = AppBarTheme.of(context);'))
+                spec = dest / 'pubspec.yaml'
+                text = spec.read_text()
+                if 'dependency_overrides:' in text:
+                    text = text.replace('dependency_overrides:', 'dependency_overrides:\n  getwidget:\n    path: vendor/getwidget', 1)
+                else:
+                    text += '\ndependency_overrides:\n  getwidget:\n    path: vendor/getwidget\n'
+                spec.write_text(text)
+                if stage('pub-get-vendored', ['flutter', 'pub', 'get']) != 0:
+                    return 1
         stage('analyze', ['flutter', 'analyze', '--no-pub', '--no-fatal-infos', '--no-fatal-warnings'])
         if any((dest / 'test').rglob('*_test.dart')):
             stage('tests', ['flutter', 'test', '--no-pub'])
