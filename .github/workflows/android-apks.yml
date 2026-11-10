@@ -4,8 +4,11 @@ on:
     branches: [arena/eaa45d21-bundle-app]
     paths: ['tools/**', '.github/workflows/android-apks.yml']
   workflow_dispatch:
+concurrency:
+  group: bundle-apks-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
-  contents: read
+  contents: write
 jobs:
   discover:
     runs-on: ubuntu-22.04
@@ -15,6 +18,11 @@ jobs:
       - uses: actions/checkout@v4
       - id: matrix
         run: echo "apps=$(python3 tools/android.py list)" >> "$GITHUB_OUTPUT"
+      - name: Create test APK download page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "test-apks-${{ github.run_id }}" --target "${{ github.sha }}" --prerelease --title "Android test APKs (${{ github.run_id }})" --notes "Test APKs built from the bundled templates. APKs are debug-signed and have not been tested on a device. Each ZIP contains the application's own folder, APK and validation logs. Build failures do not produce APKs."
   build:
     needs: discover
     runs-on: ubuntu-22.04
@@ -50,3 +58,15 @@ jobs:
             apps/${{ matrix.app }}/*.apk
             apps/${{ matrix.app }}/validation/
             apps/${{ matrix.app }}/applied-fixes.json
+      - name: Publish downloadable app folder and APK
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP: ${{ matrix.app }}
+        run: |
+          if [ -f "apps/$APP/$APP.apk" ]; then
+            cd apps
+            zip -q -r "../$APP.zip" "$APP/$APP.apk" "$APP/validation" "$APP/applied-fixes.json"
+            cd ..
+            gh release upload "test-apks-${{ github.run_id }}" "apps/$APP/$APP.apk" "$APP.zip" --clobber
+          fi

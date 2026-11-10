@@ -1,3 +1,4 @@
 /apps/
 /.cache/
 __pycache__/
+.cache-apk-watch.log
