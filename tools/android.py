@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Extract, repair and build bundled Flutter templates without changing source ZIPs."""
+import argparse
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import subprocess
+import zipfile
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[1]
+IMPORT = re.compile(r'''^(\s*(?:import|export|part)\s+['"])([^'"]+)(['"])''', re.M)
+SKIP = {'.git', '.idea', '.dart_tool', 'build', '__MACOSX', '.gradle', '.symlinks', 'Pods', 'ephemeral'}
+
+
+def discover():
+    apps = []
+    def visit(data, chain, label):
+        with zipfile.ZipFile(data) as archive:
+            for name in archive.namelist():
+                if name.startswith('__MACOSX/'):
+                    continue
+                if name.endswith('/pubspec.yaml'):
+                    apps.append({'id': re.sub(r'[^a-zA-Z0-9._-]+', '_', label),
+                                 'archives': chain, 'root': name[:-len('pubspec.yaml')]})
+                if name.endswith('.zip'):
+                    visit(io.BytesIO(archive.read(name)), chain + [name], label + '__' + Path(name).stem)
+    for source in sorted(ROOT.glob('*.zip')):
+        visit(source, [source.name], source.stem)
+    return apps
+
+
+def prepare(app):
+    dest = ROOT / 'apps' / app['id']
+    if dest.exists():
+        raise ValueError(f'Refusing to overwrite {dest}')
+    data = ROOT / app['archives'][0]
+    for member in app['archives'][1:]:
+        with zipfile.ZipFile(data) as archive:
+            data = io.BytesIO(archive.read(member))
+    with zipfile.ZipFile(data) as archive:
+        for item in archive.infolist():
+            if not item.filename.startswith(app['root']):
+                continue
+            relative = PurePosixPath(item.filename[len(app['root']):])
+            if relative.is_absolute() or '..' in relative.parts or '\\' in str(relative):
+                raise ValueError('Unsafe ZIP path')
+            if not relative.parts or any(p in SKIP for p in relative.parts) or relative.name.startswith('._') or relative.name in {'.DS_Store', 'local.properties', 'key.properties'}:
+                continue
+            path = dest.joinpath(*relative.parts)
+            if item.is_dir():
+                path.mkdir(parents=True, exist_ok=True)
+            else:
+                # Do not recreate symlinks from another developer's machine.
+                if (item.external_attr >> 16) & 0o170000 == 0o120000:
+                    continue
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(archive.read(item))
+                if path.name == 'gradlew':
+                    path.chmod(0o755)
+    fixes = []
+    package = re.search(r'^name:\s*(\S+)', (dest / 'pubspec.yaml').read_text(), re.M).group(1)
+    files = list((dest / 'lib').rglob('*.dart'))
+    for path in files:
+        text = path.read_text()
+        def repair(match):
+            uri = match[2]
+            if uri.startswith('dart:'):
+                return match[0]
+            if uri.startswith('package:'):
+                if not uri.startswith('package:' + package + '/'):
+                    return match[0]
+                target = dest / 'lib' / unquote(uri.split('/', 1)[1])
+            elif uri.startswith('/'):
+                target = dest / 'lib' / unquote(uri.lstrip('/'))
+            else:
+                target = path.parent / unquote(uri)
+            if target.is_file():
+                return match[0]
+            candidates = [f for f in files if f.name.lower() == Path(uri).name.lower()]
+            if len(candidates) != 1:
+                raise ValueError(f'Unresolved import: {path}: {uri}')
+            new = ('package:' + package + '/' + candidates[0].relative_to(dest / 'lib').as_posix()
+                   if uri.startswith('package:') else os.path.relpath(candidates[0], path.parent))
+            fixes.append({'file': str(path.relative_to(dest)), 'old': uri, 'new': new})
+            return match[1] + new + match[3]
+        updated = IMPORT.sub(repair, text)
+        if updated != text:
+            path.write_text(updated)
+    manifest = dest / 'android/app/src/main/AndroidManifest.xml'
+    text = manifest.read_text()
+    if 'android.permission.INTERNET' not in text:
+        text = re.sub(r'(<manifest\b[^>]*>)', r'\1\n    <uses-permission android:name="android.permission.INTERNET" />', text, count=1, flags=re.S)
+        manifest.write_text(text)
+        fixes.append({'file': str(manifest.relative_to(dest)), 'fix': 'INTERNET permission'})
+    gradle = dest / 'android/app/build.gradle'
+    if gradle.exists():
+        text = gradle.read_text()
+        active = '\n'.join(line for line in text.splitlines() if not line.strip().startswith('//'))
+        if 'coreLibraryDesugaring ' in active and 'coreLibraryDesugaringEnabled' not in active:
+            text = re.sub(r'(compileOptions\s*\{)', r'\1\n        coreLibraryDesugaringEnabled true', text, count=1)
+            gradle.write_text(text)
+            fixes.append({'file': str(gradle.relative_to(dest)), 'fix': 'Enable desugaring'})
+    pubspec = dest / 'pubspec.yaml'
+    text = pubspec.read_text()
+    if 'assets/learn_programing.MP4' in text and (dest / 'assets/learn_programing.mp4').exists():
+        pubspec.write_text(text.replace('assets/learn_programing.MP4', 'assets/learn_programing.mp4'))
+        fixes.append({'file': 'pubspec.yaml', 'fix': 'Video filename case'})
+    (dest / 'applied-fixes.json').write_text(json.dumps(fixes, indent=2) + '\n')
+    return dest
+
+
+def build(app):
+    dest = ROOT / 'apps' / app['id']
+    if not dest.exists():
+        dest = prepare(app)
+    logs = dest / 'validation'
+    logs.mkdir(exist_ok=True)
+    apk = dest / (app['id'] + '.apk')
+    apk.unlink(missing_ok=True)
+    status = {'app': app['id'], 'apk': None, 'device_tested': False, 'stages': {}}
+    def stage(name, command):
+        print(name, flush=True)
+        with (logs / (name + '.log')).open('w') as log:
+            try:
+                code = subprocess.run(command, cwd=dest, stdout=log, stderr=subprocess.STDOUT).returncode
+            except OSError as error:
+                log.write(str(error)); code = 127
+        status['stages'][name] = code
+        (logs / 'status.json').write_text(json.dumps(status, indent=2) + '\n')
+        if code:
+            print((logs / (name + '.log')).read_text()[-16000:], flush=True)
+        return code
+    if stage('pub-get', ['flutter', 'pub', 'get']) == 0:
+        stage('analyze', ['flutter', 'analyze', '--no-pub', '--no-fatal-infos', '--no-fatal-warnings'])
+        if any((dest / 'test').rglob('*_test.dart')):
+            stage('tests', ['flutter', 'test', '--no-pub'])
+        if stage('apk', ['flutter', 'build', 'apk', '--debug', '--no-pub']) == 0:
+            built = dest / 'build/app/outputs/flutter-apk/app-debug.apk'
+            if built.is_file():
+                shutil.copy2(built, apk)
+                status['apk'] = apk.name
+    (logs / 'status.json').write_text(json.dumps(status, indent=2) + '\n')
+    print(json.dumps(status, indent=2))
+    return 0 if status['apk'] else 1
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('command', choices=['list', 'prepare', 'build'])
+    parser.add_argument('--app', default='all')
+    args = parser.parse_args()
+    apps = [a for a in discover() if args.app in ('all', a['id'])]
+    if not apps:
+        parser.error('Unknown app')
+    if args.command == 'list':
+        print(json.dumps([a['id'] for a in apps])); return
+    result = 0
+    for app in apps:
+        if args.command == 'prepare':
+            print(prepare(app))
+        else:
+            result |= build(app)
+    raise SystemExit(result)
+
+
+if __name__ == '__main__':
+    main()
