@@ -132,7 +132,10 @@ def build(app):
         status['stages'][name] = code
         (logs / 'status.json').write_text(json.dumps(status, indent=2) + '\n')
         if code:
-            print((logs / (name + '.log')).read_text()[-16000:], flush=True)
+            detail = (logs / (name + '.log')).read_text()[-16000:]
+            print(detail, flush=True)
+            annotation = detail[-6000:].replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+            print(f'::error title={name}::{annotation}', flush=True)
         return code
     if stage('pub-get', ['flutter', 'pub', 'get']) == 0:
         stage('analyze', ['flutter', 'analyze', '--no-pub', '--no-fatal-infos', '--no-fatal-warnings'])
