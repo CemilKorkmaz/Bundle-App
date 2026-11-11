@@ -1,0 +1,84 @@
+--- a/android/build.gradle
++++ b/android/build.gradle
+@@ -12,7 +12,7 @@
+         if (project.hasProperty("kotlin")) {
+             project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).all {
+                 kotlinOptions {
+-                    jvmTarget = "1.8"
++
+                 }
+             }
+         }
+--- a/android/gradle.properties
++++ b/android/gradle.properties
+@@ -1,3 +1,5 @@
+-org.gradle.jvmargs=-Xmx4G -XX:+HeapDumpOnOutOfMemoryError
+ android.useAndroidX=true
+-android.enableJetifier=true
++org.gradle.jvmargs=-Xmx4G -XX:MaxMetaspaceSize=1G -XX:+HeapDumpOnOutOfMemoryError
++org.gradle.workers.max=2
++kotlin.compiler.execution.strategy=in-process
++android.enableJetifier=false
+--- a/android/app/src/main/AndroidManifest.xml
++++ b/android/app/src/main/AndroidManifest.xml
+@@ -1,4 +1,5 @@
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android">
++    <uses-permission android:name="android.permission.INTERNET" />
+     <application
+         android:label="screen_sizer"
+         android:name="${applicationName}"
+--- a/lib/app/view/home/home_screen.dart
++++ b/lib/app/view/home/home_screen.dart
+@@ -8,7 +8,7 @@
+ import 'package:screen_sizer/base/resizer/fetch_pixels.dart';
+ import 'package:screen_sizer/base/widget_utils.dart';
+ 
+-import '../../../base/Constant.dart';
++import '../../../base/constant.dart';
+ import '../../../base/custom_animated_bottom_bar.dart';
+ 
+ class HomeScreen extends StatefulWidget {
+--- a/lib/app/view/creators/all_creator_list.dart
++++ b/lib/app/view/creators/all_creator_list.dart
+@@ -2,7 +2,7 @@
+ import 'package:screen_sizer/base/color_data.dart';
+ import 'package:screen_sizer/base/resizer/fetch_pixels.dart';
+ import 'package:screen_sizer/base/widget_utils.dart';
+-import '../../../base/Constant.dart';
++import '../../../base/constant.dart';
+ import '../../../base/device_util.dart';
+ import '../../data/data_file.dart';
+ import '../../models/model_creator.dart';
+--- a/lib/app/view/trendings/top_collection_list.dart
++++ b/lib/app/view/trendings/top_collection_list.dart
+@@ -1,7 +1,7 @@
+ import 'package:flutter/material.dart';
+ import 'package:screen_sizer/base/resizer/fetch_pixels.dart';
+ 
+-import '../../../base/Constant.dart';
++import '../../../base/constant.dart';
+ import '../../../base/color_data.dart';
+ import '../../../base/widget_utils.dart';
+ import '../../data/data_file.dart';
+--- a/lib/app/view/collectible/collectible_screen.dart
++++ b/lib/app/view/collectible/collectible_screen.dart
+@@ -2,7 +2,7 @@
+ import 'package:screen_sizer/app/data/data_file.dart';
+ import 'package:screen_sizer/base/resizer/fetch_pixels.dart';
+ 
+-import '../../../base/Constant.dart';
++import '../../../base/constant.dart';
+ import '../../../base/color_data.dart';
+ import '../../../base/widget_utils.dart';
+ import '../../routes/app_routes.dart';
+--- a/lib/app/view/collectible/collectible_screen_detail.dart
++++ b/lib/app/view/collectible/collectible_screen_detail.dart
+@@ -4,7 +4,7 @@
+ import 'package:screen_sizer/app/routes/app_routes.dart';
+ import 'package:screen_sizer/base/resizer/fetch_pixels.dart';
+ 
+-import '../../../base/Constant.dart';
++import '../../../base/constant.dart';
+ import '../../../base/color_data.dart';
+ import '../../../base/widget_utils.dart';
+ 

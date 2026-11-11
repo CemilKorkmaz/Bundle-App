@@ -1,0 +1,22 @@
+--- a/android/gradle.properties
++++ b/android/gradle.properties
+@@ -1,4 +1,5 @@
+-org.gradle.jvmargs=-Xmx4608m
+ android.useAndroidX=true
+-android.enableJetifier=true
+-android.enableR8=true
++org.gradle.jvmargs=-Xmx4G -XX:MaxMetaspaceSize=1G -XX:+HeapDumpOnOutOfMemoryError
++org.gradle.workers.max=2
++kotlin.compiler.execution.strategy=in-process
++android.enableJetifier=false
+--- a/android/app/build.gradle
++++ b/android/app/build.gradle
+@@ -31,7 +31,7 @@
+ }
+ 
+ android {
+-    compileSdkVersion 35
++    compileSdkVersion 36
+     namespace 'com.mycompany.moodtrackerapp'
+     
+ 

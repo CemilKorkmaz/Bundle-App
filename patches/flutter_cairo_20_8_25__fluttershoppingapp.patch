@@ -1,0 +1,54 @@
+--- a/android/build.gradle
++++ b/android/build.gradle
+@@ -12,7 +12,7 @@
+         if (project.hasProperty("kotlin")) {
+             project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).all {
+                 kotlinOptions {
+-                    jvmTarget = "1.8"
++
+                 }
+             }
+         }
+--- a/android/gradle.properties
++++ b/android/gradle.properties
+@@ -1,3 +1,5 @@
+-org.gradle.jvmargs=-Xmx1536M
+ android.useAndroidX=true
+-android.enableJetifier=true
++org.gradle.jvmargs=-Xmx4G -XX:MaxMetaspaceSize=1G -XX:+HeapDumpOnOutOfMemoryError
++org.gradle.workers.max=2
++kotlin.compiler.execution.strategy=in-process
++android.enableJetifier=false
+--- a/android/app/build.gradle
++++ b/android/app/build.gradle
+@@ -50,7 +50,7 @@
+ 
+     defaultConfig {
+         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+-        applicationId "com.example.shopping"
++        applicationId "com.example.shopping.bundle.fluttercairo20825fluttershoppingapp"
+         minSdkVersion 23
+         targetSdkVersion 36
+         versionCode flutterVersionCode.toInteger()
+--- a/lib/ui/profile/setting_screen.dart
++++ b/lib/ui/profile/setting_screen.dart
+@@ -7,8 +7,8 @@
+ import 'package:shopping/ui/profile/my_order_screen.dart';
+ import 'package:shopping/ui/settings/notification_screen.dart';
+ 
+-import '../../../constants/constant.dart';
+-import '../../../constants/widget_utils.dart';
++import '../../constants/constant.dart';
++import '../../constants/widget_utils.dart';
+ 
+ class SettingScreen extends StatefulWidget {
+   const SettingScreen({Key? key}) : super(key: key);
+--- a/android/app/src/main/AndroidManifest.xml
++++ b/android/app/src/main/AndroidManifest.xml
+@@ -1,5 +1,6 @@
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+     package="com.example.shopping">
++    <uses-permission android:name="android.permission.INTERNET" />
+    <application
+         android:label="shopping"
+         android:name="${applicationName}"

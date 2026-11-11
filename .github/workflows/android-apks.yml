@@ -1,0 +1,82 @@
+name: Android APKs
+on:
+  push:
+    branches: [arena/eaa45d21-bundle-app]
+    paths: ['tools/**', '.github/workflows/android-apks.yml']
+  workflow_dispatch:
+    inputs:
+      app:
+        description: 'all or comma-separated app IDs'
+        default: all
+        type: string
+      release:
+        description: 'Existing test release tag, or empty for a new release'
+        default: ''
+        type: string
+permissions:
+  contents: write
+jobs:
+  discover:
+    runs-on: ubuntu-22.04
+    outputs:
+      apps: ${{ steps.matrix.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: matrix
+        env:
+          APP: ${{ inputs.app || 'all' }}
+        run: echo "apps=$(python3 tools/android.py list --app "$APP")" >> "$GITHUB_OUTPUT"
+      - name: Create test APK download page
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ inputs.release || format('test-apks-{0}', github.run_id) }}
+        run: |
+          gh release view "$RELEASE" >/dev/null 2>&1 || gh release create "$RELEASE" --target "${{ github.sha }}" --prerelease --title "Android test APKs (${{ github.run_id }})" --notes "Test APKs built from the bundled templates. APKs are release-mode, test-key-signed and have not been tested on a device. Each ZIP contains the application's own folder, APK and validation logs. Build failures do not produce APKs."
+  build:
+    needs: discover
+    runs-on: ubuntu-22.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        app: ${{ fromJSON(needs.discover.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.35.1'
+          channel: stable
+          cache: true
+      - name: Repair and build test APK
+        env:
+          APP: ${{ matrix.app }}
+        run: python3 tools/android.py build --app "$APP"
+      - name: Upload APK and build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            apps/${{ matrix.app }}/*.apk
+            apps/${{ matrix.app }}/validation/
+            apps/${{ matrix.app }}/applied-fixes.json
+      - name: Publish downloadable app folder and APK
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ inputs.release || format('test-apks-{0}', github.run_id) }}
+          APP: ${{ matrix.app }}
+        run: |
+          if [ -f "apps/$APP/$APP.apk" ]; then
+            cd apps
+            zip -q -r "../$APP.zip" "$APP/$APP.apk" "$APP/validation" "$APP/applied-fixes.json"
+            cd ..
+            gh release upload "$RELEASE" "apps/$APP/$APP.apk" "$APP.zip" --clobber
+          fi

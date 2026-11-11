@@ -1,0 +1,48 @@
+--- a/android/build.gradle
++++ b/android/build.gradle
+@@ -12,7 +12,7 @@
+         if (project.hasProperty("kotlin")) {
+             project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).all {
+                 kotlinOptions {
+-                    jvmTarget = "1.8"
++
+                 }
+             }
+         }
+--- a/android/gradle.properties
++++ b/android/gradle.properties
+@@ -1,3 +1,5 @@
+-org.gradle.jvmargs=-Xmx1536M
+ android.useAndroidX=true
+-android.enableJetifier=true
++org.gradle.jvmargs=-Xmx4G -XX:MaxMetaspaceSize=1G -XX:+HeapDumpOnOutOfMemoryError
++org.gradle.workers.max=2
++kotlin.compiler.execution.strategy=in-process
++android.enableJetifier=false
+--- a/lib/theme/theme_helper.dart
++++ b/lib/theme/theme_helper.dart
+@@ -1,6 +1,6 @@
+ import 'package:flutter/material.dart';
+ 
+-import '../../core/app_export.dart';
++import '../core/app_export.dart';
+ 
+ /// Helper class for managing themes and colors.
+ class ThemeHelper {
+@@ -56,7 +56,7 @@
+           surfaceTintColor: Colors.white, color: Colors.white),
+       bottomSheetTheme: BottomSheetThemeData(
+           backgroundColor: Colors.white, surfaceTintColor: Colors.white),
+-      dialogTheme: DialogTheme(
++      dialogTheme: DialogThemeData(
+           surfaceTintColor: Colors.white, backgroundColor: Colors.white),
+       colorScheme: colorScheme,
+       textTheme: TextThemes.textTheme(colorScheme),
+--- a/android/app/src/main/AndroidManifest.xml
++++ b/android/app/src/main/AndroidManifest.xml
+@@ -1,4 +1,5 @@
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android">
++    <uses-permission android:name="android.permission.INTERNET" />
+     <application
+         android:label="new_app"
+         android:name="${applicationName}"
