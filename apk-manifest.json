@@ -1,0 +1,344 @@
+{
+  "release_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/tag/test-apks-42905985977",
+  "checked_at": "2026-11-11T08:41:38.201284+00:00",
+  "total": 37,
+  "built": 37,
+  "apps": [
+    {
+      "id": "Learn_megnagmet20_8",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/Learn_megnagmet20_8.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/Learn_megnagmet20_8.zip",
+      "size_bytes": 61533105,
+      "digest": "sha256:e918c3838f18587a931c1970d75fd74ea7e4dfbee636948e2d58f7e871ed3874",
+      "device_tested": false
+    },
+    {
+      "id": "ai_app_flutter_20_8",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/ai_app_flutter_20_8.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/ai_app_flutter_20_8.zip",
+      "size_bytes": 54774946,
+      "digest": "sha256:b2a9548d206a3d07f7d54fea05d98618d8c2a35c816b02eb339f8c384cf8e7c3",
+      "device_tested": false
+    },
+    {
+      "id": "bag_app_20_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/bag_app_20_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/bag_app_20_8_25.zip",
+      "size_bytes": 67732404,
+      "digest": "sha256:42077ba71c6d8033f10ed3c6c3f6ad9e4814829f443c7353a691893917e9a73b",
+      "device_tested": false
+    },
+    {
+      "id": "bustracking_app_20_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/bustracking_app_20_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/bustracking_app_20_8_25.zip",
+      "size_bytes": 59444383,
+      "digest": "sha256:b304ba99acdb9586fb516d1aa475bbf218f345ef3077f5e8e69880f494b00aba",
+      "device_tested": false
+    },
+    {
+      "id": "cairo_grocery_28_8__grocery_deliverymen_app_20_8",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/cairo_grocery_28_8__grocery_deliverymen_app_20_8.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/cairo_grocery_28_8__grocery_deliverymen_app_20_8.zip",
+      "size_bytes": 54059732,
+      "digest": "sha256:c999be1ffbf443d1f3d39b3ffa4b77f592707d7d5cad9875859b97adbb4d00a4",
+      "device_tested": false
+    },
+    {
+      "id": "cairo_grocery_28_8__grocery_app_template_20_8",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/cairo_grocery_28_8__grocery_app_template_20_8.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/cairo_grocery_28_8__grocery_app_template_20_8.zip",
+      "size_bytes": 57870872,
+      "digest": "sha256:9d7c0147874db502fdb002094acab700b5eb518d1ab7a86e0be6003d8d406afe",
+      "device_tested": false
+    },
+    {
+      "id": "car_rent_mobile_app",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/car_rent_mobile_app.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/car_rent_mobile_app.zip",
+      "size_bytes": 85862232,
+      "digest": "sha256:6f6457c26ccea772d455f37bafdd2c8ad7d0c16154a2434501d73e9349940531",
+      "device_tested": false
+    },
+    {
+      "id": "dating_app-v1.0.4_20_8",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/dating_app-v1.0.4_20_8.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/dating_app-v1.0.4_20_8.zip",
+      "size_bytes": 64287126,
+      "digest": "sha256:68aa0a799ef12c0a8389d7a0f4f818b335363ac35f9a3883b137d3dc6de543f8",
+      "device_tested": false
+    },
+    {
+      "id": "doctorapp_20_5_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/doctorapp_20_5_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/doctorapp_20_5_25.zip",
+      "size_bytes": 67530241,
+      "digest": "sha256:d12136f44fcc863a26d6f5f5b9c029438795e34f32c4e94bb29ef6cbae5b2f95",
+      "device_tested": false
+    },
+    {
+      "id": "eat_receipe_diet_24_20_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/eat_receipe_diet_24_20_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/eat_receipe_diet_24_20_8_25.zip",
+      "size_bytes": 69018633,
+      "digest": "sha256:bdccff4db406d2501729ee2f310d503edd2aaddcc91d062cf5821749ba264017",
+      "device_tested": false
+    },
+    {
+      "id": "eco_product_ui_20_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/eco_product_ui_20_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/eco_product_ui_20_8_25.zip",
+      "size_bytes": 62390409,
+      "digest": "sha256:bbdd4160d02b5009f5e2cb68fc4bc7b97aff3494bb9d776464443a1ee983eb91",
+      "device_tested": false
+    },
+    {
+      "id": "flutter_cairo_20_8_25__fluttershoppingapp",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutter_cairo_20_8_25__fluttershoppingapp.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutter_cairo_20_8_25__fluttershoppingapp.zip",
+      "size_bytes": 63438859,
+      "digest": "sha256:a50f763dd6be8cabcd459029c93f370d286a23295260ad0f00eca2fedc5a65d7",
+      "device_tested": false
+    },
+    {
+      "id": "flutter_cairo_20_8_25__flutterdeliverymenapp",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutter_cairo_20_8_25__flutterdeliverymenapp.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutter_cairo_20_8_25__flutterdeliverymenapp.zip",
+      "size_bytes": 51679733,
+      "digest": "sha256:bf2d3cd1a136f04fe4eea13d0e8fee5a29cb1d503746ad01214b8658dc28790a",
+      "device_tested": false
+    },
+    {
+      "id": "flutter_car_wash_app_20_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutter_car_wash_app_20_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutter_car_wash_app_20_8_25.zip",
+      "size_bytes": 68498085,
+      "digest": "sha256:67602de0200a8f4689a23645012f9f7af2c11bb7c021f0eaa2971b1984295124",
+      "device_tested": false
+    },
+    {
+      "id": "flutter_crypto_app_20_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutter_crypto_app_20_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutter_crypto_app_20_8_25.zip",
+      "size_bytes": 53400722,
+      "digest": "sha256:761b94f05170dae97a490fbdc7d6049a90b06a582e5d22665ea17f3ca3d87357",
+      "device_tested": false
+    },
+    {
+      "id": "flutter_parcel_delivery_20_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutter_parcel_delivery_20_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutter_parcel_delivery_20_8_25.zip",
+      "size_bytes": 55284588,
+      "digest": "sha256:f193208f76bf7112bc970cd7fd553c5756b0ff886825b37b3712dc408b45e428",
+      "device_tested": false
+    },
+    {
+      "id": "flutter_pet_shop_20_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutter_pet_shop_20_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutter_pet_shop_20_8_25.zip",
+      "size_bytes": 56353849,
+      "digest": "sha256:8bfdb1d72bda8c862cb8a15f9b69155ef348b93a788ce203bac6846bb7968314",
+      "device_tested": false
+    },
+    {
+      "id": "flutter_salary_management_app-v1.0.1_2_20_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutter_salary_management_app-v1.0.1_2_20_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutter_salary_management_app-v1.0.1_2_20_8_25.zip",
+      "size_bytes": 59965255,
+      "digest": "sha256:1ef6700c3bd9550b84b504ee2ad5d90b490333c56a77b8f049a7edfafd336566",
+      "device_tested": false
+    },
+    {
+      "id": "flutter_yoga_workout_ui_20_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutter_yoga_workout_ui_20_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutter_yoga_workout_ui_20_8_25.zip",
+      "size_bytes": 72315028,
+      "digest": "sha256:89ab78e77371378f6fe2933f12538e1b779ba728b7f44364dcb20ecc855d1870",
+      "device_tested": false
+    },
+    {
+      "id": "flutterbekeryapp_20_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutterbekeryapp_20_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutterbekeryapp_20_8_25.zip",
+      "size_bytes": 65256675,
+      "digest": "sha256:2da230abb1155d965e68c13470de62d9d0aa5e2e5abdf64913ca0cf0faeace8f",
+      "device_tested": false
+    },
+    {
+      "id": "flutterlearnvern_20_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutterlearnvern_20_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/flutterlearnvern_20_8_25.zip",
+      "size_bytes": 70961197,
+      "digest": "sha256:274bb2bc57b2529404e78fc25b808d95bb39e341b3f98c89de98e457d751d3dd",
+      "device_tested": false
+    },
+    {
+      "id": "furniture_ui_28_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/furniture_ui_28_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/furniture_ui_28_8_25.zip",
+      "size_bytes": 53146199,
+      "digest": "sha256:a239a58f205406b48114ddc813e25883dbfd0d8953242e75381c96b349662357",
+      "device_tested": false
+    },
+    {
+      "id": "game_store_app_20_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/game_store_app_20_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/game_store_app_20_8_25.zip",
+      "size_bytes": 62249763,
+      "digest": "sha256:c07fd91af1b2be77997133777afde036d86dcd28bdb0fc5977e7fbf0bfdb8261",
+      "device_tested": false
+    },
+    {
+      "id": "hairwig_app_20_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/hairwig_app_20_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/hairwig_app_20_8_25.zip",
+      "size_bytes": 70294421,
+      "digest": "sha256:5153c615c71ab29552670ce63dbd6a682899ac2d9df5ed350ce5301e7f1daba8",
+      "device_tested": false
+    },
+    {
+      "id": "home_service",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/home_service.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/home_service.zip",
+      "size_bytes": 61770306,
+      "digest": "sha256:c7389dadc9a208f28fd4789a2882d839294646ee84f4a6cc9a6f011bea027df2",
+      "device_tested": false
+    },
+    {
+      "id": "investment_app_20_8",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/investment_app_20_8.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/investment_app_20_8.zip",
+      "size_bytes": 59968596,
+      "digest": "sha256:38635b9ad132ea459de6fa534fa8fc6e02d251c44777603cff20b89b3049c573",
+      "device_tested": false
+    },
+    {
+      "id": "jewellery_app_20_8",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/jewellery_app_20_8.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/jewellery_app_20_8.zip",
+      "size_bytes": 66986177,
+      "digest": "sha256:40158f0cfadcf0e59ec4de7dbc6d3e29631b1fa11bba46699e53c53678446a5b",
+      "device_tested": false
+    },
+    {
+      "id": "mood_tracker_app_20_8",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/mood_tracker_app_20_8.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/mood_tracker_app_20_8.zip",
+      "size_bytes": 57454488,
+      "digest": "sha256:58dc6cb0f49603ec7259ccea770ef39b6f75b6002c9b7a9b5b8ad7f709935f61",
+      "device_tested": false
+    },
+    {
+      "id": "musicapp_20_8",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/musicapp_20_8.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/musicapp_20_8.zip",
+      "size_bytes": 63738315,
+      "digest": "sha256:4de352cacc52270e67ea8be41f4acbafc797920e04ab32953e122e0e6dbf7e6f",
+      "device_tested": false
+    },
+    {
+      "id": "nftmarkplaceui_20_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/nftmarkplaceui_20_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/nftmarkplaceui_20_8_25.zip",
+      "size_bytes": 56731957,
+      "digest": "sha256:959fae504bac9ed8d3e833aec172d72cecb5aefa96f704b8c286abc2faf003e6",
+      "device_tested": false
+    },
+    {
+      "id": "pet_shop_20_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/pet_shop_20_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/pet_shop_20_8_25.zip",
+      "size_bytes": 56328534,
+      "digest": "sha256:56134ca3280ef16a385a062ae26bcca358d3ee3ddddd7ff730eb65543135b0b4",
+      "device_tested": false
+    },
+    {
+      "id": "plant_shoap_app_20_8_25",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/plant_shoap_app_20_8_25.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/plant_shoap_app_20_8_25.zip",
+      "size_bytes": 55674594,
+      "digest": "sha256:89810f23e245cb2e57d3c1de8c504b9698d67455d4f9b1c7debfe65da79c78a7",
+      "device_tested": false
+    },
+    {
+      "id": "podcast_30_20_8",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/podcast_30_20_8.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/podcast_30_20_8.zip",
+      "size_bytes": 59278867,
+      "digest": "sha256:3214fc44589df6c2482ad636aeef6da6dfae603d0dc1254adf346389c6856eb2",
+      "device_tested": false
+    },
+    {
+      "id": "service_hub_app._20_8zip",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/service_hub_app._20_8zip.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/service_hub_app._20_8zip.zip",
+      "size_bytes": 61922850,
+      "digest": "sha256:c11f0f55904cc708301a0bed990d42292a9c26e8d68e6bade155b5d446a8d38c",
+      "device_tested": false
+    },
+    {
+      "id": "tailor_app_20_8",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/tailor_app_20_8.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/tailor_app_20_8.zip",
+      "size_bytes": 63689281,
+      "digest": "sha256:80882c183e9749e9984b81eb2098431ef8b128bc890963bf5125aa7172af0e49",
+      "device_tested": false
+    },
+    {
+      "id": "truck_booking_app_20_8",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/truck_booking_app_20_8.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/truck_booking_app_20_8.zip",
+      "size_bytes": 57673112,
+      "digest": "sha256:fdc4b4510226cf578ff206b879bc2b587460e0167dda5ff11232b120ed18c087",
+      "device_tested": false
+    },
+    {
+      "id": "vtv_20_8",
+      "built": true,
+      "apk_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/vtv_20_8.apk",
+      "folder_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/vtv_20_8.zip",
+      "size_bytes": 58404403,
+      "digest": "sha256:8d5422aafa19398360fd11d1712b1b55755ddf1a4c558fcd20a9d5e2d67cb17d",
+      "device_tested": false
+    }
+  ],
+  "combined_zip_url": "https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/Bundle-App-37-test-APKs.zip",
+  "combined_zip_size_bytes": 1488328236,
+  "combined_zip_digest": "sha256:e18aa00834ca7ac92cc5f94ecefe9701d670e63831221d3793123049f9debc32"
+}

@@ -1,0 +1,84 @@
+--- a/android/build.gradle
++++ b/android/build.gradle
+@@ -12,7 +12,7 @@
+         if (project.hasProperty("kotlin")) {
+             project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).all {
+                 kotlinOptions {
+-                    jvmTarget = "1.8"
++
+                 }
+             }
+         }
+--- a/android/gradle.properties
++++ b/android/gradle.properties
+@@ -1,3 +1,5 @@
+-org.gradle.jvmargs=-Xmx4G -XX:+HeapDumpOnOutOfMemoryError
+ android.useAndroidX=true
+-android.enableJetifier=true
++org.gradle.jvmargs=-Xmx4G -XX:MaxMetaspaceSize=1G -XX:+HeapDumpOnOutOfMemoryError
++org.gradle.workers.max=2
++kotlin.compiler.execution.strategy=in-process
++android.enableJetifier=false
+--- a/lib/base/slider.dart
++++ b/lib/base/slider.dart
+@@ -1142,6 +1142,8 @@
+         return isDiscrete;
+       case ShowValueIndicator.onlyForContinuous:
+         return !isDiscrete;
++      case ShowValueIndicator.onDrag:
++      case ShowValueIndicator.alwaysVisible:
+       case ShowValueIndicator.always:
+         return true;
+       case ShowValueIndicator.never:
+--- a/lib/app/payment_mtd/payment_method_screen.dart
++++ b/lib/app/payment_mtd/payment_method_screen.dart
+@@ -1,7 +1,7 @@
+ import 'package:flutter/material.dart';
+ import 'package:flutter_screenutil/flutter_screenutil.dart';
+ import 'package:get/get.dart';
+-import 'package:pet_shop/base/Constant.dart';
++import 'package:pet_shop/base/constant.dart';
+ import 'package:pet_shop/base/widget_utils.dart';
+ 
+ import '../../base/color_data.dart';
+--- a/lib/app/my_address/edit_address_screen.dart
++++ b/lib/app/my_address/edit_address_screen.dart
+@@ -2,7 +2,7 @@
+ import 'package:flutter_screenutil/flutter_screenutil.dart';
+ import 'package:get/get.dart';
+ import 'package:pet_shop/base/fetch_pixels.dart';
+-import '../../base/Constant.dart';
++import '../../base/constant.dart';
+ import '../../base/color_data.dart';
+ import '../../base/widget_utils.dart';
+ import '../../csc_picker/csc_picker.dart';
+--- a/lib/app/my_address/my_address_screen.dart
++++ b/lib/app/my_address/my_address_screen.dart
+@@ -2,7 +2,7 @@
+ import 'package:flutter_screenutil/flutter_screenutil.dart';
+ import 'package:get/get.dart';
+ import 'package:pet_shop/base/get/route_key.dart';
+-import '../../base/Constant.dart';
++import '../../base/constant.dart';
+ import '../../base/color_data.dart';
+ import '../../base/widget_utils.dart';
+ 
+--- a/lib/app/profile/edit_profile.dart
++++ b/lib/app/profile/edit_profile.dart
+@@ -1,7 +1,7 @@
+ import 'package:flutter/material.dart';
+ import 'package:flutter_screenutil/flutter_screenutil.dart';
+ import 'package:get/get.dart';
+-import '../../../base/color_data.dart';
++import '../../base/color_data.dart';
+ import '../../base/constant.dart';
+ import '../../base/fetch_pixels.dart';
+ import '../../base/get/home_controller.dart';
+--- a/android/app/src/main/AndroidManifest.xml
++++ b/android/app/src/main/AndroidManifest.xml
+@@ -1,4 +1,5 @@
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android">
++    <uses-permission android:name="android.permission.INTERNET" />
+     <application
+         android:label="pet_shop"
+         android:name="${applicationName}"

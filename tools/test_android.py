@@ -77,6 +77,26 @@ class AndroidTemplateTests(unittest.TestCase):
         directory = android.prepare(self.app)
         self.assertIn('com.example.app.bundle.homeservice', (directory / 'android/app/build.gradle').read_text())
 
+    def test_legacy_service_theme_toast_and_removed_gradle_option(self):
+        self.fixture({'pubspec.yaml': 'name: example\ndependencies:\n  fluttertoast: ^8.2.8\n',
+                      'lib/main.dart': 'final theme = ThemeData(bottomAppBarTheme: BottomAppBarTheme());',
+                      'android/gradle.properties': 'android.enableR8=true\n',
+                      'android/build.gradle': 'kotlinOptions {\n jvmTarget = "1.8"\n}\n'})
+        self.app['id'] = 'home_service'
+        directory = android.prepare(self.app)
+        self.assertIn('BottomAppBarThemeData()', (directory / 'lib/main.dart').read_text())
+        self.assertIn('fluttertoast: ^8.2.12', (directory / 'pubspec.yaml').read_text())
+        self.assertNotIn('android.enableR8', (directory / 'android/gradle.properties').read_text())
+        self.assertNotIn('jvmTarget', (directory / 'android/build.gradle').read_text())
+
+    def test_new_slider_enum_cases(self):
+        self.fixture({'lib/main.dart': 'switch (value) {\n case ShowValueIndicator.always:\n return true;\n}'})
+        directory = android.prepare(self.app)
+        text = (directory / 'lib/main.dart').read_text()
+        self.assertIn('case ShowValueIndicator.onDrag:', text)
+        self.assertIn('case ShowValueIndicator.alwaysVisible:', text)
+        self.assertIn('case ShowValueIndicator.always:', text)
+
     def test_build_failure_has_no_stale_apk(self):
         self.fixture()
         directory = android.prepare(self.app)

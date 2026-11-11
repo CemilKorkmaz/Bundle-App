@@ -1,0 +1,40 @@
+--- a/android/gradle.properties
++++ b/android/gradle.properties
+@@ -1,3 +1,5 @@
+-org.gradle.jvmargs=-Xmx4G -XX:+HeapDumpOnOutOfMemoryError
+ android.useAndroidX=true
+-android.enableJetifier=true
++org.gradle.jvmargs=-Xmx4G -XX:MaxMetaspaceSize=1G -XX:+HeapDumpOnOutOfMemoryError
++org.gradle.workers.max=2
++kotlin.compiler.execution.strategy=in-process
++android.enableJetifier=false
+--- a/android/app/build.gradle
++++ b/android/app/build.gradle
+@@ -24,7 +24,7 @@
+ }
+ 
+ android {
+-    compileSdk = flutter.compileSdkVersion
++    compileSdk = 36
+     namespace = "com.example.tailor_app"
+ 
+     kotlinOptions {
+--- a/lib/view/measurement_profile/measurements_profile.dart
++++ b/lib/view/measurement_profile/measurements_profile.dart
+@@ -3,7 +3,7 @@
+ import 'package:tailor_app/routes/app_routes.dart';
+ import 'package:tailor_app/util/color_category.dart';
+ 
+-import '../../../util/constant_widget.dart';
++import '../../util/constant_widget.dart';
+ import '../../util/constant.dart';
+ 
+ class MeasurementsProfile extends StatefulWidget {
+--- a/android/app/src/main/AndroidManifest.xml
++++ b/android/app/src/main/AndroidManifest.xml
+@@ -1,4 +1,5 @@
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android">
++    <uses-permission android:name="android.permission.INTERNET" />
+     <application
+         android:label="tailor_app"
+         android:name="${applicationName}"

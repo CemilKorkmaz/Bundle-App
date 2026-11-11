@@ -1,15 +1,19 @@
 # Bundle-App — Android test APK'ları
 
-35 ZIP içindeki **37 Flutter projesi** için gerçek Android derlemeleri GitHub Actions'ta çalıştırılıyor.
+35 ZIP içindeki **37 Flutter projesi** için gerçek Android derlemeleri GitHub Actions'ta tamamlandı ve **37/37 test APK'sı yayımlandı**.
 
 ## APK indirme
 
-**[APK ve uygulama klasörlerini indir](https://github.com/CemilKorkmaz/Bundle-App/releases/tag/test-apks-42905985977)**
+Uygulama bazında doğrudan bağlantılar: **[APKLER.md](APKLER.md)**. Dosya boyutları ve SHA-256 değerleri: `apk-manifest.json`.
+
+**[37 uygulamanın tamamını tek ZIP olarak indir (~1,4 GB)](https://github.com/CemilKorkmaz/Bundle-App/releases/download/test-apks-42905985977/Bundle-App-37-test-APKs.zip)**
+
+**[APK ve uygulama klasörlerini tek tek indir](https://github.com/CemilKorkmaz/Bundle-App/releases/tag/test-apks-42905985977)**
 
 - `<uygulama>.apk`: telefona indirip yükleyebileceğiniz APK.
 - `<uygulama>.zip`: uygulamanın kendi klasörü içinde APK, uygulanan kaynak düzeltmeleri listesi ve doğrulama logları.
 - Yalnızca başarıyla derlenen APK'lar yayımlanır. Başarısız veya henüz bitmemiş bir derleme için sahte/boş APK oluşturulmaz.
-- APK'lar release modunda, **test imzasıyla** paketlenir. Mağaza yayını için değildir.
+- APK'lar release modunda, **test imzasıyla** paketlenir. Mağaza yayını için değildir. Daha önce farklı imzalı bir sürümü kurduysanız Android yeni APK'yı reddedebilir; önce eski test sürümünü kaldırmanız gerekebilir.
 - APK üretimi, bütün ekranların ve sunucu gerektiren işlevlerin çalıştığının doğrulanması anlamına gelmez. Cihaz/emülatör testleri yapılmadı. Şablonlardaki örnek sayaç testleri gerçek arayüzlerle uyuşmayabilir; sonuçları ZIP içindeki `validation/` klasöründe korunur.
 
 ### APK'ları kaynak uygulama klasörlerine indirme
