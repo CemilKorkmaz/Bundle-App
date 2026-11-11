@@ -15,12 +15,10 @@ jobs:
       RELEASE: test-apks-42905985977
     steps:
       - uses: actions/checkout@v4
-      - name: Wait for final Home Service build
-        run: gh run watch 42912214396 --exit-status --interval 30
       - name: Verify and download every application folder
         run: |
           python3 - <<'PY'
-          import concurrent.futures, json, os, pathlib, subprocess, sys, zipfile
+          import concurrent.futures, hashlib, json, os, pathlib, subprocess, sys, zipfile
           sys.path.insert(0, 'tools')
           import android
           apps = android.discover()
@@ -44,7 +42,11 @@ jobs:
               apk = pathlib.Path('all-apks/apps') / app['id'] / (app['id'] + '.apk')
               if not apk.is_file() or apk.stat().st_size != assets[apk.name]['size']:
                   raise ValueError('APK missing or wrong size: ' + app['id'])
-              print('Verified:', app['id'], flush=True)
+              expected = assets[apk.name].get('digest')
+              actual = 'sha256:' + hashlib.sha256(apk.read_bytes()).hexdigest()
+              if not expected or actual != expected:
+                  raise ValueError('APK digest mismatch: ' + app['id'])
+              print('Verified SHA-256:', app['id'], flush=True)
           with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
               list(pool.map(download, apps))
           manifest = {'count': len(apps), 'device_tested': False, 'release': release['html_url'],
