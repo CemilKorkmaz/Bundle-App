@@ -30,6 +30,7 @@ def wait_for(needle):
         try:
             nodes = list(ui().iter('node'))
             if any(needle in text(n) for n in nodes):
+                report['last_successful_ui'] = needle
                 return nodes
         except (subprocess.SubprocessError, ET.ParseError):
             pass
@@ -60,7 +61,18 @@ try:
         report['screens'].append(label)
     # Exercise the real league -> team -> player path, including the bundled
     # valuation asset and real network calls (widget tests use injected values).
-    nodes = wait_for('Galatasaray')
+    wait_for('ESPN · Son güncelleme')
+    nodes = []
+    dimensions = re.findall(r'(\d+)x(\d+)', adb('shell', 'wm', 'size'))[-1]
+    width, height = map(int, dimensions)
+    for attempt in range(12):
+        nodes = list(ui().iter('node'))
+        if any('Galatasaray' in text(n) for n in nodes):
+            break
+        adb('shell', 'input', 'swipe', str(width // 2), str(int(height * .78)), str(width // 2), str(int(height * .42)), '400')
+        time.sleep(1)
+    else:
+        raise RuntimeError('Galatasaray row not found after scrolling standings')
     tap(nodes, 'Galatasaray')
     wait_for('Oyuncular')
     roster = json.loads((output / 'roster.json').read_text())
@@ -90,6 +102,16 @@ try:
     if 'FATAL EXCEPTION' in logs or 'Unhandled Exception' in logs:
         raise RuntimeError(logs[-4000:])
     report['emulator_navigation_smoke'] = True
+except Exception as error:
+    report['error'] = str(error)
+    try:
+        report['visible_text'] = [text(n) for n in ui().iter('node') if text(n)]
+        report['runtime_log'] = adb('logcat', '-d', '-s', 'AndroidRuntime:E', 'flutter:E')[-2500:]
+    except Exception:
+        pass
+    details = json.dumps(report, ensure_ascii=False).replace('%', '%25').replace('\n', '%0A').replace('\r', '%0D')
+    print('::error title=Football emulator smoke::' + details, flush=True)
+    raise
 finally:
     (output / 'emulator-smoke.json').write_text(json.dumps(report, indent=2, ensure_ascii=False))
     print(json.dumps(report, indent=2, ensure_ascii=False))
