@@ -45,3 +45,13 @@ python tools/build_football.py
 Çıktı: `football/Futbol-Takip.apk`. Android 6.0+; geliştirme/test imzalı release. Play Store üretim imzası değildir.
 
 GitHub Actions: **Futbol Takip APK**. Gerçek sağlayıcı sözleşme kontrolü, Flutter analyze, birim/widget testleri ve APK derlemesi başarılı olmadan yayımlanmaz. Bunlar bütün akışların fiziksel cihazda test edildiği anlamına gelmez. Raporlar APK ile aynı sürümde yayımlanır.
+
+## v1.1 değişiklikleri
+
+- Açılışta ESPN `soccer/all/scoreboard` genel günlük akışı; canlı maçlar üstte, dakika ve CANLI etiketi kartta. Ayrı Canlı sekmesi kaldırıldı. Tüm ligler varsayılan; seçim maçları filtreler. Kapsam ESPN'in listelediği maçlarla sınırlıdır; dünyadaki her amatör maç garanti edilmez.
+- Lig tablosunda takım satırına dokun → Oyuncular / Piyasa değerleri → oyuncu profili ve ESPN'den organizasyon bazlı sezon istatistikleri.
+- Sağ üst güneş/ay düğmesi açık/koyu modu değiştirir; tercih diskte saklanır. Takım, oyuncu, detay ve tablo ekranları da temaya uyar.
+- Piyasa değerleri: `dcaribou/transfermarkt-datasets` CC0-1.0 açık veri arşivi. Kaynağın yayını **6 Temmuz 2026** tarihinde durmuştur. Veriler canlı/güncel piyasa fiyatı veya transfer ücreti değildir. Arşiv tarihi uygulamanın ilgili ekranlarında açıkça belirtilir. Derleme sırasında indirilen `players.csv.gz` dosyasından yalnızca kimlik/ad/doğum tarihi/Euro tahmini alınır. Kaynak URL ve SHA-256 asset metadatasında tutulur. Oyuncu adının normalize edilmiş biçimi VE doğum tarihi tekil eşleşmeden değer atanmaz; eksik eşleşmeler “Değer bulunamadı” olur.
+- Kadro/oyuncu istatistikleri ESPN'den açılışta çekilir; bağlantı kesilirse tarihli önbellek kullanılır.
+
+Yeni hazırlık adımı: `python tools/prepare_football_values.py` (build öncesi). Kaynak: https://github.com/dcaribou/transfermarkt-datasets . Kaynak proje lisansı CC0-1.0 olsa da ticari yayından önce veri kullanım haklarını ayrıca değerlendirin.

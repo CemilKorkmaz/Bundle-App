@@ -28,7 +28,7 @@ class RentalHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
-    decoration: BoxDecoration(color: FlutterFlowTheme.of(context).home,
+    decoration: BoxDecoration(color: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF352429) : FlutterFlowTheme.of(context).home,
       borderRadius: const BorderRadius.vertical(bottom: Radius.circular(24))),
     padding: const EdgeInsets.fromLTRB(20, 16, 20, 20), child: child,
   );

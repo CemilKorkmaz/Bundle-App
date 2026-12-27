@@ -51,13 +51,21 @@ try:
     adb('logcat', '-c')
     adb('shell', 'am', 'start', '-W', '-n', package + '/.MainActivity')
     nodes = wait_for('Futbol Takip')
-    for index, (label, title) in enumerate([('Maçlar', 'Maç günü, her gün.'), ('Canlı', 'Oyun devam ediyor.'), ('Favoriler', 'Senin maçların.'), ('Ligler', 'Zirve yarışı.')]):
+    for index, (label, title) in enumerate([('Maçlar', 'Maç günü, her gün.'), ('Favoriler', 'Senin maçların.'), ('Ligler', 'Zirve yarışı.')]):
         if index:
             tap(nodes, label)
         nodes = wait_for(title)
         time.sleep(2)
         (output / f'screen-{index}.png').write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
         report['screens'].append(label)
+    nodes = wait_for('Koyu moda geç')
+    tap(nodes, 'Koyu moda geç')
+    nodes = wait_for('Açık moda geç')
+    report['dark_mode_toggle'] = True
+    adb('shell', 'am', 'force-stop', package)
+    adb('shell', 'am', 'start', '-W', '-n', package + '/.MainActivity')
+    wait_for('Açık moda geç')
+    report['dark_mode_persisted_after_restart'] = True
     logs = adb('logcat', '-d', '-s', 'AndroidRuntime:E', 'flutter:E')
     (output / 'emulator.log').write_text(logs)
     if 'FATAL EXCEPTION' in logs or 'Unhandled Exception' in logs:

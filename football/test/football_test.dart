@@ -7,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:futbol_takip/data.dart';
 import 'package:futbol_takip/main.dart';
+import 'package:futbol_takip/players.dart';
 
 Map<String, dynamic> event({String state = 'in', String id = '123'}) => {
   'id': id, 'date': '2026-11-10T17:00:00Z',
@@ -96,7 +97,7 @@ void main() {
     if (!file.existsSync()) return;
     final data = obj(jsonDecode(file.readAsStringSync()));
     for (final row in arr(data['events'])) {
-      final fixture = Fixture(obj(row), 'tur.1');
+      final fixture = Fixture(obj(row), 'all');
       expect(fixture.id, isNotEmpty); expect(fixture.home, isNot('Takım bilgisi yok'));
       expect(fixture.away, isNot('Takım bilgisi yok')); expect(fixture.kickoff.year, greaterThan(2020));
     }
@@ -109,4 +110,52 @@ void main() {
     await tester.pumpAndSettle(); expect(find.byType(DataTable), findsWidgets);
     expect(tester.takeException(), isNull);
   });
+  test('Aggregate league routing, deduplication and live-first ordering', () {
+    final premier = event(state: 'pre', id: '1')..['uid'] = 's:600~l:700~e:1';
+    final turkey = event(id: '2')..['uid'] = 's:600~l:3946~e:2';
+    final fixtures = parseFixtures({'events': [premier, turkey, premier]}, 'all');
+    expect(fixtures.length, 2); expect(fixtures.first.league, 'tur.1');
+    expect(fixtures.last.league, 'eng.1');
+    expect(fixtures.first.status, "62'");
+  });
+  test('Archived values require unique normalized name AND birth-date identity', () {
+    final values = PlayerValues({'players': [
+      {'id': '1', 'name': 'Çağrı Şahin', 'birth': '2000-01-01', 'eur': 1000000},
+      {'id': '2', 'name': 'Çağrı Şahin', 'birth': '2001-01-01', 'eur': 2000000},
+    ]});
+    expect(values.find({'displayName':'Cagri Sahin', 'dateOfBirth':'2000-01-01T07:00Z'})?['eur'], 1000000);
+    expect(values.find({'displayName':'Çağrı Şahin'}), isNull);
+    expect(values.find({'displayName':'Çağrı Şahin', 'dateOfBirth':'1990-01-01'}), isNull);
+  });
+  testWidgets('Default is general matches, no Live destination, league filters and theme persist', (tester) async {
+    final requested = <String>[];
+    final api = FootballApi(prefs, client: MockClient((request) async {
+      requested.add(request.url.path);
+      return http.Response(jsonEncode({'events': [event()]}), 200);
+    }));
+    await tester.pumpWidget(FootballApp(preferences: prefs, api: api)); await tester.pumpAndSettle();
+    expect(requested.first, contains('/all/scoreboard'));
+    expect(find.byType(NavigationDestination), findsNWidgets(3));
+    expect(find.text('Canlı'), findsNothing);
+    await tester.tap(find.text('Süper Lig').first); await tester.pumpAndSettle();
+    expect(requested.last, contains('/tur.1/scoreboard'));
+    await tester.tap(find.byTooltip('Koyu moda geç')); await tester.pumpAndSettle();
+    expect(prefs.getBool('football.dark'), true);
+    expect(find.byTooltip('Açık moda geç'), findsOneWidget);
+    expect(Theme.of(tester.element(find.byType(Scoreboard))).brightness, Brightness.dark);
+    await tester.tap(find.text('Galatasaray')); await tester.pumpAndSettle();
+    expect(Theme.of(tester.element(find.byType(MatchDetail))).brightness, Brightness.dark);
+    await tester.pumpWidget(const SizedBox());
+  });
+  testWidgets('Team players open an internet-loaded season statistics profile', (tester) async {
+    final api = FootballApi(prefs, client: MockClient((request) async => http.Response(jsonEncode(
+      request.url.path.endsWith('/roster') ? {'athletes': [{'id':'1', 'displayName':'Test Player', 'position':{'displayName':'Forward'}}]} :
+      {'statistics': {'names':['totalGoals'], 'displayNames':['Goals'], 'splits':[{'displayName':'2026 Super Lig', 'stats':['7']}]}}), 200)));
+    await tester.pumpWidget(MaterialApp(home: TeamPage(team: {'id':'432','displayName':'Galatasaray'}, league: leagues.first, api: api)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Test Player').first); await tester.pumpAndSettle();
+    expect(find.text('Oyuncu profili'), findsOneWidget); expect(find.text('Gol'), findsOneWidget); expect(find.text('7'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox()); api.close();
+  });
+
 }

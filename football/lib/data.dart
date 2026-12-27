@@ -10,6 +10,7 @@ class League {
   final String id, name, country;
   const League(this.id, this.name, this.country);
 }
+const allLeague = League('all', 'Tüm ligler', 'Dünya');
 const leagues = [
   League('tur.1', 'Süper Lig', 'Türkiye'),
   League('eng.1', 'Premier League', 'İngiltere'),
@@ -45,6 +46,7 @@ class Fixture {
     final score = _competitor(r, side)['score'];
     return score is Map ? str(score['displayValue'], '–') : str(score, '–');
   }
+  String get leagueName => leagues.where((l) => l.id == league).firstOrNull?.name ?? str(_competition(raw)['altGameNote'], 'Diğer ligler');
   bool get live => state == 'in';
   String get status {
     final name = str(obj(_status(raw)['type'])['name']);
@@ -53,7 +55,7 @@ class Fixture {
     if (name.contains('SUSPENDED')) return 'Durduruldu';
     if (name.contains('HALFTIME')) return 'Devre arası';
     if (state == 'post') return 'Maç sonu';
-    if (live) return detail.isEmpty ? 'Canlı' : detail;
+    if (live) return str(_status(raw)['displayClock']).isNotEmpty ? str(_status(raw)['displayClock']) : detail.isEmpty ? 'Canlı' : detail;
     return clock(kickoff);
   }
   String get score => state == 'pre' ? '– : –' : '$homeScore : $awayScore';
@@ -71,14 +73,14 @@ class FootballApi {
   final http.Client client;
   FootballApi(this.preferences, {http.Client? client}) : client = client ?? http.Client();
   static const host = 'site.api.espn.com';
-  Future<Feed> load(String path, [Map<String, String>? query]) async {
-    final uri = Uri.https(host, path, query);
+  Future<Feed> load(String path, [Map<String, String>? query, String domain = host]) async {
+    final uri = Uri.https(domain, path, query);
     final key = 'football.cache.$uri';
     try {
       final response = await client.get(uri, headers: {'Accept': 'application/json'}).timeout(const Duration(seconds: 18));
       if (response.statusCode != 200) throw Exception('HTTP ${response.statusCode}');
       final decoded = obj(jsonDecode(response.body));
-      if (decoded.isEmpty || (!decoded.containsKey('events') && !decoded.containsKey('header') && !decoded.containsKey('children') && !decoded.containsKey('standings'))) {
+      if (decoded.isEmpty || (!decoded.containsKey('events') && !decoded.containsKey('header') && !decoded.containsKey('children') && !decoded.containsKey('standings') && !decoded.containsKey('athletes') && !decoded.containsKey('statistics') && !decoded.containsKey('players'))) {
         throw const FormatException('Beklenmeyen veri biçimi');
       }
       final updated = DateTime.now();
@@ -100,9 +102,11 @@ class FootballApi {
       throw Exception('Veri kaynağına ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.');
     }
   }
-  Future<Feed> fixtures(String league, DateTime date) => load('/apis/site/v2/sports/soccer/$league/scoreboard', {'dates': dateKey(date), 'limit': '100'});
+  Future<Feed> fixtures(String league, DateTime date) => load('/apis/site/v2/sports/soccer/$league/scoreboard', {'dates': dateKey(date), 'limit': '1000'});
   Future<Feed> standings(String league) => load('/apis/v2/sports/soccer/$league/standings');
   Future<Feed> summary(Fixture match) => load('/apis/site/v2/sports/soccer/${match.league}/summary', {'event': match.id});
+  Future<Feed> roster(String league, String team) => load('/apis/site/v2/sports/soccer/$league/teams/$team/roster');
+  Future<Feed> player(String league, String player) => load('/apis/common/v3/sports/soccer/$league/athletes/$player/overview', null, 'site.web.api.espn.com');
   void close() => client.close();
 }
 
@@ -130,4 +134,22 @@ class Favorites {
     }
     await preferences.setString('football.favorites', jsonEncode(saved));
   }
+}
+
+/// The aggregate feed embeds the ESPN numeric league id in the event UID.
+/// Unknown leagues keep their provider label and use ESPN's aggregate summary.
+List<Fixture> parseFixtures(Map<String, dynamic> data, String selectedLeague) {
+  const ids = {'3946':'tur.1', '700':'eng.1', '740':'esp.1', '730':'ger.1', '720':'ita.1', '710':'fra.1', '775':'uefa.champions', '776':'uefa.europa'};
+  final unique = <String, Fixture>{};
+  for (final item in arr(data['events'])) {
+    final event = obj(item);
+    final numeric = RegExp(r'~l:(\d+)').firstMatch(str(event['uid']))?.group(1);
+    final league = selectedLeague == 'all' ? (ids[numeric] ?? 'all') : selectedLeague;
+    final fixture = Fixture(event, league);
+    if (fixture.id.isNotEmpty) unique[fixture.id] = fixture;
+  }
+  return unique.values.toList()..sort((a, b) {
+    if (a.live != b.live) return a.live ? -1 : 1;
+    return a.kickoff.compareTo(b.kickoff);
+  });
 }
