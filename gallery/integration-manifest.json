@@ -1,0 +1,335 @@
+[
+  {
+    "id": "bundle_template_00",
+    "source": "Learn_megnagmet20_8",
+    "title": "Learn Management",
+    "category": "Eğitim",
+    "subtitle": "Kurslar, dersler ve öğrenme paneli",
+    "icon": "school",
+    "asset_prefix": "packages/bundle_template_00/assets/"
+  },
+  {
+    "id": "bundle_template_01",
+    "source": "ai_app_flutter_20_8",
+    "title": "AI Assistant",
+    "category": "Yaşam",
+    "subtitle": "Yapay zekâ sohbet arayüzü",
+    "icon": "auto_awesome",
+    "asset_prefix": "packages/bundle_template_01/assets/"
+  },
+  {
+    "id": "bundle_template_02",
+    "source": "bag_app_20_8_25",
+    "title": "Bag Store",
+    "category": "Mağaza",
+    "subtitle": "Çanta mağazası ve alışveriş akışı",
+    "icon": "shopping_bag",
+    "asset_prefix": "packages/bundle_template_02/assets/"
+  },
+  {
+    "id": "bundle_template_03",
+    "source": "bustracking_app_20_8_25",
+    "title": "Bus Tracking",
+    "category": "Hizmet",
+    "subtitle": "Otobüs, güzergâh ve bilet ekranları",
+    "icon": "directions_bus",
+    "asset_prefix": "packages/bundle_template_03/assets/"
+  },
+  {
+    "id": "bundle_template_04",
+    "source": "cairo_grocery_28_8__grocery_deliverymen_app_20_8",
+    "title": "Grocery Delivery",
+    "category": "Hizmet",
+    "subtitle": "Market siparişleri için kurye uygulaması",
+    "icon": "local_shipping",
+    "asset_prefix": "packages/bundle_template_04/assets/"
+  },
+  {
+    "id": "bundle_template_05",
+    "source": "cairo_grocery_28_8__grocery_app_template_20_8",
+    "title": "Grocery Store",
+    "category": "Mağaza",
+    "subtitle": "Market ürünleri, sepet ve siparişler",
+    "icon": "local_grocery_store",
+    "asset_prefix": "packages/bundle_template_05/assets/"
+  },
+  {
+    "id": "bundle_template_06",
+    "source": "car_rent_mobile_app",
+    "title": "Car Rental",
+    "category": "Hizmet",
+    "subtitle": "Araç keşfetme ve kiralama ekranları",
+    "icon": "directions_car",
+    "asset_prefix": "packages/bundle_template_06/assets/"
+  },
+  {
+    "id": "bundle_template_07",
+    "source": "dating_app-v1.0.4_20_8",
+    "title": "Dating",
+    "category": "Yaşam",
+    "subtitle": "Profil keşfetme ve eşleşme arayüzü",
+    "icon": "favorite",
+    "asset_prefix": "packages/bundle_template_07/assets/"
+  },
+  {
+    "id": "bundle_template_08",
+    "source": "doctorapp_20_5_25",
+    "title": "Doctor",
+    "category": "Hizmet",
+    "subtitle": "Doktorlar, randevular ve sağlık ekranları",
+    "icon": "medical_services",
+    "asset_prefix": "packages/bundle_template_08/assets/"
+  },
+  {
+    "id": "bundle_template_09",
+    "source": "eat_receipe_diet_24_20_8_25",
+    "title": "Recipe & Diet",
+    "category": "Yaşam",
+    "subtitle": "Tarifler, beslenme ve diyet planları",
+    "icon": "restaurant",
+    "asset_prefix": "packages/bundle_template_09/assets/"
+  },
+  {
+    "id": "bundle_template_10",
+    "source": "eco_product_ui_20_8_25",
+    "title": "Eco Shop",
+    "category": "Mağaza",
+    "subtitle": "Sürdürülebilir ürünler ve mağaza",
+    "icon": "eco",
+    "asset_prefix": "packages/bundle_template_10/assets/"
+  },
+  {
+    "id": "bundle_template_11",
+    "source": "flutter_cairo_20_8_25__fluttershoppingapp",
+    "title": "Cairo Shopping",
+    "category": "Mağaza",
+    "subtitle": "Ürün keşfetme ve alışveriş ekranları",
+    "icon": "storefront",
+    "asset_prefix": "packages/bundle_template_11/assets/"
+  },
+  {
+    "id": "bundle_template_12",
+    "source": "flutter_cairo_20_8_25__flutterdeliverymenapp",
+    "title": "Cairo Delivery",
+    "category": "Hizmet",
+    "subtitle": "Cairo mağazası için teslimat uygulaması",
+    "icon": "delivery_dining",
+    "asset_prefix": "packages/bundle_template_12/assets/"
+  },
+  {
+    "id": "bundle_template_13",
+    "source": "flutter_car_wash_app_20_8_25",
+    "title": "Car Wash",
+    "category": "Hizmet",
+    "subtitle": "Araç yıkama ve hizmet rezervasyonu",
+    "icon": "local_car_wash",
+    "asset_prefix": "packages/bundle_template_13/assets/"
+  },
+  {
+    "id": "bundle_template_14",
+    "source": "flutter_crypto_app_20_8_25",
+    "title": "Crypto",
+    "category": "Finans",
+    "subtitle": "Kripto varlıklar ve portföy ekranları",
+    "icon": "currency_bitcoin",
+    "asset_prefix": "packages/bundle_template_14/assets/"
+  },
+  {
+    "id": "bundle_template_15",
+    "source": "flutter_parcel_delivery_20_8_25",
+    "title": "Parcel Delivery",
+    "category": "Hizmet",
+    "subtitle": "Kargo gönderme ve takip arayüzü",
+    "icon": "inventory_2",
+    "asset_prefix": "packages/bundle_template_15/assets/"
+  },
+  {
+    "id": "bundle_template_16",
+    "source": "flutter_pet_shop_20_8_25",
+    "title": "Pet Shop Classic",
+    "category": "Mağaza",
+    "subtitle": "Evcil hayvan ürünleri mağazası",
+    "icon": "pets",
+    "asset_prefix": "packages/bundle_template_16/assets/"
+  },
+  {
+    "id": "bundle_template_17",
+    "source": "flutter_salary_management_app-v1.0.1_2_20_8_25",
+    "title": "Salary Management",
+    "category": "Finans",
+    "subtitle": "Maaş, bütçe ve ödeme yönetimi",
+    "icon": "account_balance_wallet",
+    "asset_prefix": "packages/bundle_template_17/assets/"
+  },
+  {
+    "id": "bundle_template_18",
+    "source": "flutter_yoga_workout_ui_20_8_25",
+    "title": "Yoga & Workout",
+    "category": "Yaşam",
+    "subtitle": "Yoga, egzersiz ve antrenman ekranları",
+    "icon": "self_improvement",
+    "asset_prefix": "packages/bundle_template_18/assets/"
+  },
+  {
+    "id": "bundle_template_19",
+    "source": "flutterbekeryapp_20_8_25",
+    "title": "Bakery",
+    "category": "Mağaza",
+    "subtitle": "Fırın ve pastane sipariş ekranları",
+    "icon": "bakery_dining",
+    "asset_prefix": "packages/bundle_template_19/assets/"
+  },
+  {
+    "id": "bundle_template_20",
+    "source": "flutterlearnvern_20_8_25",
+    "title": "LearnVern",
+    "category": "Eğitim",
+    "subtitle": "Video eğitimleri ve sertifikalar",
+    "icon": "menu_book",
+    "asset_prefix": "packages/bundle_template_20/assets/"
+  },
+  {
+    "id": "bundle_template_21",
+    "source": "furniture_ui_28_8_25",
+    "title": "Furniture",
+    "category": "Mağaza",
+    "subtitle": "Mobilya ürünleri ve dekorasyon",
+    "icon": "chair",
+    "asset_prefix": "packages/bundle_template_21/assets/"
+  },
+  {
+    "id": "bundle_template_22",
+    "source": "game_store_app_20_8_25",
+    "title": "Game Store",
+    "category": "Medya",
+    "subtitle": "Oyun keşfi, indirmeler ve profil",
+    "icon": "sports_esports",
+    "asset_prefix": "packages/bundle_template_22/assets/"
+  },
+  {
+    "id": "bundle_template_23",
+    "source": "hairwig_app_20_8_25",
+    "title": "Hair & Wig",
+    "category": "Mağaza",
+    "subtitle": "Saç ve peruk ürünleri mağazası",
+    "icon": "content_cut",
+    "asset_prefix": "packages/bundle_template_23/assets/"
+  },
+  {
+    "id": "bundle_template_24",
+    "source": "home_service",
+    "title": "Home Service",
+    "category": "Hizmet",
+    "subtitle": "Ev hizmetleri ve rezervasyonlar",
+    "icon": "home_repair_service",
+    "asset_prefix": "packages/bundle_template_24/assets/"
+  },
+  {
+    "id": "bundle_template_25",
+    "source": "investment_app_20_8",
+    "title": "Investment",
+    "category": "Finans",
+    "subtitle": "Yatırım, grafikler ve portföy",
+    "icon": "trending_up",
+    "asset_prefix": "packages/bundle_template_25/assets/"
+  },
+  {
+    "id": "bundle_template_26",
+    "source": "jewellery_app_20_8",
+    "title": "Jewellery",
+    "category": "Mağaza",
+    "subtitle": "Takı koleksiyonları ve alışveriş",
+    "icon": "diamond",
+    "asset_prefix": "packages/bundle_template_26/assets/"
+  },
+  {
+    "id": "bundle_template_27",
+    "source": "mood_tracker_app_20_8",
+    "title": "Mood Tracker",
+    "category": "Yaşam",
+    "subtitle": "Duygu günlüğü ve kişisel istatistikler",
+    "icon": "mood",
+    "asset_prefix": "packages/bundle_template_27/assets/"
+  },
+  {
+    "id": "bundle_template_28",
+    "source": "musicapp_20_8",
+    "title": "Music",
+    "category": "Medya",
+    "subtitle": "Müzik, çalma listeleri ve oynatıcı",
+    "icon": "headphones",
+    "asset_prefix": "packages/bundle_template_28/assets/"
+  },
+  {
+    "id": "bundle_template_29",
+    "source": "nftmarkplaceui_20_8_25",
+    "title": "NFT Marketplace",
+    "category": "Finans",
+    "subtitle": "Dijital koleksiyon ve pazar yeri",
+    "icon": "collections",
+    "asset_prefix": "packages/bundle_template_29/assets/"
+  },
+  {
+    "id": "bundle_template_30",
+    "source": "pet_shop_20_8_25",
+    "title": "Pet Shop Modern",
+    "category": "Mağaza",
+    "subtitle": "Modern evcil hayvan mağazası",
+    "icon": "pets",
+    "asset_prefix": "packages/bundle_template_30/assets/"
+  },
+  {
+    "id": "bundle_template_31",
+    "source": "plant_shoap_app_20_8_25",
+    "title": "Plant Shop",
+    "category": "Mağaza",
+    "subtitle": "Bitkiler, ürün detayları ve sepet",
+    "icon": "local_florist",
+    "asset_prefix": "packages/bundle_template_31/assets/"
+  },
+  {
+    "id": "bundle_template_32",
+    "source": "podcast_30_20_8",
+    "title": "Podcast",
+    "category": "Medya",
+    "subtitle": "Programlar, bölümler ve oynatıcı",
+    "icon": "podcasts",
+    "asset_prefix": "packages/bundle_template_32/assets/"
+  },
+  {
+    "id": "bundle_template_33",
+    "source": "service_hub_app._20_8zip",
+    "title": "Service Hub",
+    "category": "Hizmet",
+    "subtitle": "Hizmet sağlayıcıları ve sipariş akışı",
+    "icon": "handyman",
+    "asset_prefix": "packages/bundle_template_33/assets/"
+  },
+  {
+    "id": "bundle_template_34",
+    "source": "tailor_app_20_8",
+    "title": "Tailor",
+    "category": "Hizmet",
+    "subtitle": "Terzi, ölçü profili ve siparişler",
+    "icon": "checkroom",
+    "asset_prefix": "packages/bundle_template_34/assets/"
+  },
+  {
+    "id": "bundle_template_35",
+    "source": "truck_booking_app_20_8",
+    "title": "Truck Booking",
+    "category": "Hizmet",
+    "subtitle": "Nakliye ve kamyon rezervasyonu",
+    "icon": "local_shipping",
+    "asset_prefix": "packages/bundle_template_35/assets/"
+  },
+  {
+    "id": "bundle_template_36",
+    "source": "vtv_20_8",
+    "title": "Video & TV",
+    "category": "Medya",
+    "subtitle": "Diziler, videolar ve izleme listeleri",
+    "icon": "live_tv",
+    "asset_prefix": "packages/bundle_template_36/assets/"
+  }
+]

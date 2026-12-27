@@ -2,3 +2,13 @@
 /.cache/
 __pycache__/
 .cache-apk-watch.log
+/.venv/
+/gallery/android/
+/gallery/build/
+/gallery/.dart_tool/
+/gallery/.flutter-plugins-dependencies
+/gallery/.metadata
+/gallery/*.iml
+/gallery/.idea/
+/gallery/vendor/
+/gallery/test/widget_test.dart
