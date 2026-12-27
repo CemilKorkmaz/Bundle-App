@@ -290,7 +290,10 @@ android.useAndroidX=true
 android.enableJetifier=false
 ''')
     for activity in (directory / 'app/src/main/kotlin').rglob('MainActivity.kt'):
-        activity.write_text(re.sub(r'^package\s+[\w.]+', 'package com.cemil.bundle.gallery', activity.read_text(), flags=re.M))
+        activity.write_text((GALLERY / 'native/MainActivity.kt').read_text())
+    drawable = directory / 'app/src/main/res/drawable'
+    drawable.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ROOT / 'apps/flutter_yoga_workout_ui_20_8_25/android/app/src/main/res/drawable/logo.png', drawable / 'logo.png')
     manifest = directory / 'app/src/main/AndroidManifest.xml'
     text = manifest.read_text().replace('android:label="bundle_gallery"', 'android:label="Bundle Galeri"')
     permissions = ['INTERNET', 'ACCESS_NETWORK_STATE', 'CAMERA', 'RECORD_AUDIO', 'ACCESS_FINE_LOCATION', 'ACCESS_COARSE_LOCATION', 'POST_NOTIFICATIONS', 'VIBRATE']
