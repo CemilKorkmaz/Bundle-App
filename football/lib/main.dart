@@ -106,7 +106,7 @@ class _HomeState extends State<Home> {
             Row(children: [Expanded(child: Text('${match.league} · ${match.status}')), IconButton(tooltip: favorites.ids.contains(match.id) ? 'Örnek favoriden çıkar' : 'Örnek favoriye ekle',
               onPressed: () async { await favorites.toggle(match.id); if (mounted) setState(() {}); }, icon: Icon(favorites.ids.contains(match.id) ? Icons.star : Icons.star_border))]),
             ListTile(contentPadding: EdgeInsets.zero, title: Text('${match.home} — ${match.away}'), subtitle: const Text('Kurgusal maç detayını aç'), trailing: Text(match.score, style: const TextStyle(fontWeight: FontWeight.bold)), onTap: () => open(matchDetail(match))),
-          ])))),
+          ]))),
           if (visible.isEmpty) const Padding(padding: EdgeInsets.all(30), child: Text('Eşleşen örnek maç yok. Filtreyi değiştir veya bir örneği favoriye ekle.')),
         ] else ...[
           const Text('Lig seç → örnek takım → örnek oyuncu'),
