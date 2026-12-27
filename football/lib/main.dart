@@ -17,7 +17,7 @@ Future<void> main() async {
 class FootballApp extends StatefulWidget {
   final SharedPreferences preferences;
   final FootballApi? api;
-  FootballApp({super.key, required this.preferences, this.api});
+  const FootballApp({super.key, required this.preferences, this.api});
   @override
   State<FootballApp> createState() => _FootballAppState();
 }
@@ -63,7 +63,7 @@ class Scoreboard extends StatefulWidget {
   final FootballApi api;
   final Favorites favorites;
   final VoidCallback? onToggleTheme;
-  Scoreboard({super.key, required this.api, required this.favorites, this.onToggleTheme});
+  const Scoreboard({super.key, required this.api, required this.favorites, this.onToggleTheme});
   @override
   State<Scoreboard> createState() => _ScoreboardState();
 }
@@ -216,7 +216,7 @@ class _ScoreboardState extends State<Scoreboard> with WidgetsBindingObserver {
 class TeamLogo extends StatelessWidget {
   final String url;
   final double size;
-  TeamLogo(this.url, {super.key, this.size = 30});
+  const TeamLogo(this.url, {super.key, this.size = 30});
   @override
   Widget build(BuildContext context) {
     final fallback = Icon(Icons.shield_outlined, size: size, color: Theme.of(context).colorScheme.onSurfaceVariant);
@@ -227,7 +227,7 @@ class MatchCard extends StatelessWidget {
   final Fixture match;
   final bool favorite;
   final VoidCallback onFavorite, onTap;
-  MatchCard({super.key, required this.match, required this.favorite, required this.onFavorite, required this.onTap});
+  const MatchCard({super.key, required this.match, required this.favorite, required this.onFavorite, required this.onTap});
   @override
   Widget build(BuildContext context) => RentalCard(onTap: onTap, child: Column(children: [
     Row(children: [Container(width: 6, height: 6, decoration: BoxDecoration(color: match.live ? red : Theme.of(context).colorScheme.onSurfaceVariant, shape: BoxShape.circle)),
@@ -235,7 +235,7 @@ class MatchCard extends StatelessWidget {
       IconButton(tooltip: favorite ? 'Favorilerden çıkar' : 'Favorilere ekle', constraints: BoxConstraints(minWidth: 44, minHeight: 44),
         onPressed: onFavorite, icon: Icon(favorite ? Icons.star : Icons.star_border, color: favorite ? red : Theme.of(context).colorScheme.onSurfaceVariant, size: 21))]),
     Padding(padding: EdgeInsets.only(bottom: 12), child: Row(children: [
-      TeamLogo(match.homeLogo), SizedBox(width: 8), Expanded(child: Text(match.home, style: TextStyle(fontWeight: FontWeight.w600), maxLines: 2)),
+      const TeamLogo(match.homeLogo), SizedBox(width: 8), Expanded(child: Text(match.home, style: TextStyle(fontWeight: FontWeight.w600), maxLines: 2)),
       Padding(padding: EdgeInsets.symmetric(horizontal: 10), child: Text(match.score, style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800))),
       Expanded(child: Text(match.away, textAlign: TextAlign.end, style: TextStyle(fontWeight: FontWeight.w600), maxLines: 2)), SizedBox(width: 8), TeamLogo(match.awayLogo),
     ])),
@@ -245,7 +245,7 @@ class EmptyPanel extends StatelessWidget {
   final IconData icon;
   final String title, message;
   final VoidCallback? retry;
-  EmptyPanel({super.key, required this.icon, required this.title, required this.message, this.retry});
+  const EmptyPanel({super.key, required this.icon, required this.title, required this.message, this.retry});
   @override
   Widget build(BuildContext context) => Center(child: Padding(padding: EdgeInsets.all(28), child: Column(mainAxisSize: MainAxisSize.min, children: [
     Icon(icon, size: 48, color: red), SizedBox(height: 16), Text(title, textAlign: TextAlign.center, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
@@ -256,7 +256,7 @@ class EmptyPanel extends StatelessWidget {
 class InfoBanner extends StatelessWidget {
   final String text;
   final bool warning;
-  InfoBanner({super.key, required this.text, this.warning = false});
+  const InfoBanner({super.key, required this.text, this.warning = false});
   @override
   Widget build(BuildContext context) => Container(margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8), padding: EdgeInsets.all(12),
     decoration: BoxDecoration(color: warning ? Theme.of(context).colorScheme.tertiaryContainer : Theme.of(context).colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(10)),
@@ -264,7 +264,7 @@ class InfoBanner extends StatelessWidget {
 }
 class FeedBanner extends StatelessWidget {
   final Feed feed;
-  FeedBanner({super.key, required this.feed});
+  const FeedBanner({super.key, required this.feed});
   @override
   Widget build(BuildContext context) => InfoBanner(warning: feed.cached,
     text: '${feed.cached ? 'ÇEVRİMDIŞI · Kayıtlı veri' : 'ESPN · Son güncelleme'}: ${dayLabel(feed.updated)} ${clock(feed.updated)}${feed.cached ? '\nBu skorlar güncel olmayabilir. Yeniden denemek için aşağı çek.' : ''}');
@@ -273,7 +273,7 @@ class FeedBanner extends StatelessWidget {
 class StandingsView extends StatelessWidget {
   final Map<String, dynamic> data;
   final ValueChanged<Map<String, dynamic>>? onTeam;
-  StandingsView({super.key, required this.data, this.onTeam});
+  const StandingsView({super.key, required this.data, this.onTeam});
   List<Map<String, dynamic>> groups(Map<String, dynamic> node) {
     final own = obj(node['standings']);
     return [if (arr(own['entries']).isNotEmpty) {'name': str(node['name'], 'Puan durumu'), 'entries': own['entries']},
@@ -308,7 +308,7 @@ class MatchDetail extends StatefulWidget {
   final Fixture match;
   final FootballApi api;
   final Favorites favorites;
-  MatchDetail({super.key, required this.match, required this.api, required this.favorites});
+  const MatchDetail({super.key, required this.match, required this.api, required this.favorites});
   @override
   State<MatchDetail> createState() => _MatchDetailState();
 }
@@ -354,7 +354,7 @@ class _MatchDetailState extends State<MatchDetail> {
             return RentalCard(child: ListTile(contentPadding: EdgeInsets.zero, leading: Text(str(obj(e['clock'])['displayValue'], '•'), style: TextStyle(color: red, fontWeight: FontWeight.w800)),
               title: Text(str(obj(e['type'])['text'], str(e['text'], 'Maç olayı'))), subtitle: people.isEmpty ? null : Text(people)));
           }),
-          StatisticsView(teams: teams), LineupsView(players: arr(box['players'])),
+          const StatisticsView(teams: teams), LineupsView(players: arr(box['players'])),
         ])),
       ]),
     ));
@@ -362,13 +362,13 @@ class _MatchDetailState extends State<MatchDetail> {
 }
 class StatisticsView extends StatelessWidget {
   final List<dynamic> teams;
-  StatisticsView({super.key, required this.teams});
+  const StatisticsView({super.key, required this.teams});
   @override
   Widget build(BuildContext context) {
     if (teams.length < 2) return EmptyPanel(icon: Icons.bar_chart, title: 'İstatistik bulunmuyor', message: 'Veri kaynağı bu maç için istatistik sağlamıyor.');
     final first = obj(teams[0]), second = obj(teams[1]);
     final stats = arr(first['statistics']);
-    names = {'possessionPct': 'Topa sahip olma', 'shotsSummary': 'Şutlar', 'shotsOnTarget': 'İsabetli şut', 'foulsCommitted': 'Faul', 'yellowCards': 'Sarı kart', 'redCards': 'Kırmızı kart', 'offsides': 'Ofsayt', 'wonCorners': 'Korner', 'saves': 'Kurtarış', 'totalShots': 'Toplam şut', 'assists': 'Asist'};
+    const names = {'possessionPct': 'Topa sahip olma', 'shotsSummary': 'Şutlar', 'shotsOnTarget': 'İsabetli şut', 'foulsCommitted': 'Faul', 'yellowCards': 'Sarı kart', 'redCards': 'Kırmızı kart', 'offsides': 'Ofsayt', 'wonCorners': 'Korner', 'saves': 'Kurtarış', 'totalShots': 'Toplam şut', 'assists': 'Asist'};
     if (stats.isEmpty) return EmptyPanel(icon: Icons.bar_chart, title: 'İstatistik bekleniyor', message: 'Kaynak henüz istatistik paylaşmadı.');
     return ListView(padding: EdgeInsets.all(16), children: [
       Text('${str(obj(first['team'])['displayName'])}  /  ${str(obj(second['team'])['displayName'])}', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)), SizedBox(height: 16),
@@ -383,7 +383,7 @@ class StatisticsView extends StatelessWidget {
 }
 class LineupsView extends StatelessWidget {
   final List<dynamic> players;
-  LineupsView({super.key, required this.players});
+  const LineupsView({super.key, required this.players});
   @override
   Widget build(BuildContext context) {
     if (players.isEmpty || !players.any((p) => arr(obj(p)['statistics']).any((s) => arr(obj(s)['athletes']).isNotEmpty))) return EmptyPanel(icon: Icons.groups_outlined, title: 'Kadro açıklanmadı', message: 'Veri kaynağı bu maç için oyuncu listesi paylaşmadı.');
