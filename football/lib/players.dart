@@ -20,7 +20,7 @@ class PlayerValues {
   static Future<PlayerValues>? _loading;
   static PlayerValues? _loaded;
   static Future<PlayerValues> load() {
-    if (_loaded != null) return Future.value(_loaded);
+    if (_loaded != null) return Future.value(_loaded!);
     return _loading ??= rootBundle.loadString('assets/player_values.json').then((text) {
       _loaded = PlayerValues(obj(jsonDecode(text)));
       return _loaded!;
