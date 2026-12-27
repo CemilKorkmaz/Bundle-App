@@ -5,7 +5,7 @@ import subprocess
 root = Path(__file__).resolve().parents[1]
 logfile = root / 'football/validation/device-integration.log'
 with logfile.open('w') as log:
-    result = subprocess.run(['flutter', 'test', 'integration_test/navigation_test.dart', '-d', 'emulator-5554', '--no-pub', '--reporter', 'expanded'], cwd=root / 'football', stdout=log, stderr=subprocess.STDOUT)
+    result = subprocess.run(['flutter', 'test', 'integration_test/navigation_test.dart', '-d', 'emulator-5554', '--no-pub', '--reporter', 'expanded'], cwd=root / 'football', stdout=log, stderr=subprocess.STDOUT, timeout=720)
 if result.returncode:
     text = logfile.read_text()[-15000:]
     print(text)

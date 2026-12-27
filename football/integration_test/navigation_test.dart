@@ -48,5 +48,8 @@ void main() {
     await waitFor(find.byTooltip('Açık moda geç'));
     expect(prefs.getBool('football.dark'), true);
     expect(Theme.of(tester.element(find.byType(app.Scoreboard))).brightness, Brightness.dark);
-  });
+    // Dispose the polling timer and HTTP client before integration-test teardown.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 500));
+  }, timeout: const Timeout(Duration(minutes: 4)));
 }
