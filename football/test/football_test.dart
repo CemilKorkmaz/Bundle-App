@@ -158,4 +158,15 @@ void main() {
     await tester.pumpWidget(const SizedBox()); api.close();
   });
 
+  testWidgets('League teams provide an explicit selectable squad entry', (tester) async {
+    Map<String, dynamic>? selected;
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(child: StandingsView(
+      data: {'standings': {'entries': [{'team': {'id':'432', 'displayName':'Galatasaray'}, 'stats': []}]}},
+      onTeam: (team) => selected = team,
+    )))));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ActionChip, 'Galatasaray'));
+    expect(selected?['id'], '432');
+  });
+
 }

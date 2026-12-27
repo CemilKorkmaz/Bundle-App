@@ -288,13 +288,23 @@ class StandingsView extends StatelessWidget {
       Text(str(obj(data['season'])['displayName'], 'Güncel sezon'), style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)), SizedBox(height: 12),
       for (final section in sections) RentalCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(str(section['name']), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)), SizedBox(height: 12),
+        if (onTeam != null) ...[
+          Text('Takımlar · kadroyu açmak için dokun', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12)),
+          SizedBox(height: 70, child: ListView.separated(scrollDirection: Axis.horizontal,
+            itemCount: arr(section['entries']).length, separatorBuilder: (_, __) => SizedBox(width: 8),
+            itemBuilder: (_, index) {
+              final team = obj(obj(arr(section['entries'])[index])['team']);
+              return Center(child: ActionChip(avatar: TeamLogo(str(obj(arr(team['logos']).firstOrNull)['href']), size: 22),
+                label: Text(str(team['displayName'])), onPressed: () => onTeam!(team)));
+            })),
+        ],
         SingleChildScrollView(scrollDirection: Axis.horizontal, child: DataTable(showCheckboxColumn: false, horizontalMargin: 4, columnSpacing: 18,
           columns: ['#', 'Takım', 'O', 'G', 'B', 'M', 'AV', 'P'].map((s) => DataColumn(label: Text(s, style: TextStyle(fontWeight: FontWeight.w800)))).toList(),
           rows: arr(section['entries']).asMap().entries.map((entry) {
             final row = obj(entry.value); final team = obj(row['team']);
             String stat(String name) => str(obj(arr(row['stats']).where((e) => obj(e)['name'] == name).firstOrNull)['displayValue'], '–');
             return DataRow(onSelectChanged: onTeam == null ? null : (_) => onTeam!(team), cells: [DataCell(Text(stat('rank') == '–' ? '${entry.key + 1}' : stat('rank'))),
-              DataCell(SizedBox(width: 145, child: Row(children: [TeamLogo(str(obj(arr(team['logos']).firstOrNull)['href']), size: 22), SizedBox(width: 8), Expanded(child: Text(str(team['displayName']), maxLines: 2, overflow: TextOverflow.ellipsis))]))),
+              DataCell(SizedBox(width: 145, child: Row(children: [TeamLogo(str(obj(arr(team['logos']).firstOrNull)['href']), size: 22), SizedBox(width: 8), Expanded(child: Text(str(team['displayName']), maxLines: 2, overflow: TextOverflow.ellipsis))])), onTap: onTeam == null ? null : () => onTeam!(team)),
               ...['gamesPlayed', 'wins', 'ties', 'losses', 'pointDifferential', 'points'].map((name) => DataCell(Text(stat(name), style: TextStyle(fontWeight: name == 'points' ? FontWeight.w800 : FontWeight.normal, color: name == 'points' ? red : null)))),
             ]);
           }).toList(),

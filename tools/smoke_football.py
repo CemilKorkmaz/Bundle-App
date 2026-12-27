@@ -41,8 +41,9 @@ def tap(nodes, needle):
     matches = [n for n in nodes if needle in text(n)]
     if not matches:
         raise RuntimeError('Navigation destination not found: ' + needle)
-    # Navigation bar is below any matching page content.
-    node = max(matches, key=lambda n: int(re.findall(r'\d+', n.attrib['bounds'])[1]))
+    actionable = [n for n in matches if n.attrib.get('clickable') == 'true']
+    node = min(actionable or matches, key=lambda n: int(re.findall(r'\d+', n.attrib['bounds'])[1]))
+    report['last_tap'] = {'label': needle, 'bounds': node.attrib['bounds']}
     x1, y1, x2, y2 = map(int, re.findall(r'\d+', node.attrib['bounds']))
     adb('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2))
 
