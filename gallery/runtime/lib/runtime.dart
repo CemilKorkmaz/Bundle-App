@@ -1,8 +1,9 @@
+import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 /// A real template mounts its original root widget through this shared boundary.
 /// The host rejects delayed callbacks from a template that has already closed.
-void Function(String id, Widget widget)? onTemplateMounted;
+void Function(String id, Widget widget, int? generation)? onTemplateMounted;
 void Function()? onReturnToGallery;
 
 Future<void> returnToGallery({bool? animated}) async {
@@ -19,5 +20,5 @@ Never exitTemplate() {
   throw const TemplateExit();
 }
 void mountTemplate(String id, Widget widget) {
-  onTemplateMounted?.call(id, widget);
+  onTemplateMounted?.call(id, widget, Zone.current['bundleGalleryGeneration'] as int?);
 }

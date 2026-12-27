@@ -182,6 +182,11 @@ def generate():
                 text = re.sub(r'\bSharedPreferences\b', 'BundlePreferences', text)
                 if not re.search(r'^\s*part of\b', text, re.M):
                     text = "import 'package:bundle_runtime/preferences.dart';\n" + text
+            if app['id'] in {'car_rent_mobile_app', 'mood_tracker_app_20_8'} and path.name == 'main.dart':
+                # FlutterFlow's FFAppState is a singleton. A normal provider would
+                # dispose it on gallery return and break the second visit.
+                text = re.sub(r'ChangeNotifierProvider\(\s*create: \(context\) => appState,', 'ChangeNotifierProvider.value(\n    value: appState,', text)
+                text = text.replace('class _MyAppState extends State<MyApp> {', 'class _MyAppState extends State<MyApp> {\n  @override\n  void dispose() { _router.dispose(); super.dispose(); }\n')
             text = text.replace('GetStorage()', f"GetStorage('{name}')")
             text = text.replace('GetStorage.init()', f"GetStorage.init('{name}')")
             text = remove_dotted_options(text)

@@ -40,8 +40,8 @@ class _BundleGalleryState extends State<BundleGallery> {
   void initState() {
     super.initState();
     runtime.onReturnToGallery = home;
-    runtime.onTemplateMounted = (id, widget) {
-      if (mounted && selected?.id == id) setState(() { content = widget; error = null; });
+    runtime.onTemplateMounted = (id, widget, launchGeneration) {
+      if (mounted && selected?.id == id && launchGeneration == generation) setState(() { content = widget; error = null; });
     };
     SharedPreferences.getInstance().then((preferences) {
       if (mounted) setState(() => favorites.addAll(preferences.getStringList('gallery.favorites') ?? []));
@@ -67,7 +67,7 @@ class _BundleGalleryState extends State<BundleGallery> {
       if (exception is runtime.TemplateExit) return;
       debugPrint('Template ${template.id}: $exception\n$stack');
       if (mounted && generation == token) setState(() => error = exception.toString());
-    });
+    }, zoneValues: {'bundleGalleryGeneration': token});
     Future<void>.delayed(const Duration(seconds: 25), () {
       if (mounted && generation == token && content == null && error == null) {
         setState(() => error = 'Şablon başlatılamadı. Galeriye dönüp tekrar deneyebilirsin.');
