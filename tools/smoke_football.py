@@ -58,6 +58,25 @@ try:
         time.sleep(2)
         (output / f'screen-{index}.png').write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
         report['screens'].append(label)
+    # Exercise the real league -> team -> player path, including the bundled
+    # valuation asset and real network calls (widget tests use injected values).
+    nodes = wait_for('Galatasaray')
+    tap(nodes, 'Galatasaray')
+    wait_for('Oyuncular')
+    roster = json.loads((output / 'roster.json').read_text())
+    athlete = roster['athletes'][0]
+    if 'items' in athlete:
+        athlete = athlete['items'][0]
+    nodes = wait_for(athlete['displayName'])
+    tap(nodes, athlete['displayName'])
+    wait_for('Oyuncu profili')
+    wait_for('ESPN · Son güncelleme')
+    report['real_team_and_player_navigation'] = True
+    (output / 'player-profile.png').write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
+    adb('shell', 'input', 'keyevent', '4')
+    wait_for('Takım merkezi')
+    adb('shell', 'input', 'keyevent', '4')
+    wait_for('Zirve yarışı.')
     nodes = wait_for('Koyu moda geç')
     tap(nodes, 'Koyu moda geç')
     nodes = wait_for('Açık moda geç')

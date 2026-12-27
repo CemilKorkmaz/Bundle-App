@@ -18,7 +18,14 @@ class PlayerValues {
   late final Map<String, List<Map<String, dynamic>>> index = _index();
   PlayerValues(this.data);
   static Future<PlayerValues>? _loading;
-  static Future<PlayerValues> load() => _loading ??= rootBundle.loadString('assets/player_values.json').then((text) => PlayerValues(obj(jsonDecode(text))));
+  static PlayerValues? _loaded;
+  static Future<PlayerValues> load() {
+    if (_loaded != null) return Future.value(_loaded);
+    return _loading ??= rootBundle.loadString('assets/player_values.json').then((text) {
+      _loaded = PlayerValues(obj(jsonDecode(text)));
+      return _loaded!;
+    });
+  }
   Map<String, List<Map<String, dynamic>>> _index() {
     final result = <String, List<Map<String, dynamic>>>{};
     for (final entry in arr(data['players'])) {
@@ -61,7 +68,8 @@ class TeamPage extends StatefulWidget {
   final Map<String, dynamic> team;
   final League league;
   final FootballApi api;
-  const TeamPage({super.key, required this.team, required this.league, required this.api});
+  final PlayerValues? playerValues;
+  const TeamPage({super.key, required this.team, required this.league, required this.api, this.playerValues});
   @override
   State<TeamPage> createState() => _TeamPageState();
 }
@@ -77,8 +85,8 @@ class _TeamPageState extends State<TeamPage> {
     setState(() { loading = true; error = null; });
     try {
       final response = await widget.api.roster(widget.league.id, str(widget.team['id']));
-      PlayerValues? quotes;
-      try { quotes = await PlayerValues.load(); } catch (_) { /* unavailable estimates remain unassigned */ }
+      PlayerValues? quotes = widget.playerValues;
+      try { quotes ??= await PlayerValues.load(); } catch (_) { /* unavailable estimates remain unassigned */ }
       if (mounted) setState(() { feed = response; values = quotes; loading = false; });
     } catch (e) { if (mounted) setState(() { error = e.toString().replaceFirst('Exception: ', ''); loading = false; }); }
   }

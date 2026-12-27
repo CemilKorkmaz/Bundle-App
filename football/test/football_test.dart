@@ -148,12 +148,10 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
   testWidgets('Team players open an internet-loaded season statistics profile', (tester) async {
-    // Asset I/O uses the real event loop, not widget-test fake time.
-    await tester.runAsync(() async { await PlayerValues.load(); });
     final api = FootballApi(prefs, client: MockClient((request) async => http.Response(jsonEncode(
       request.url.path.endsWith('/roster') ? {'athletes': [{'id':'1', 'displayName':'Test Player', 'position':{'displayName':'Forward'}}]} :
       {'statistics': {'names':['totalGoals'], 'displayNames':['Goals'], 'splits':[{'displayName':'2026 Super Lig', 'stats':['7']}]}}), 200)));
-    await tester.pumpWidget(MaterialApp(home: TeamPage(team: {'id':'432','displayName':'Galatasaray'}, league: leagues.first, api: api)));
+    await tester.pumpWidget(MaterialApp(home: TeamPage(team: {'id':'432','displayName':'Galatasaray'}, league: leagues.first, api: api, playerValues: PlayerValues({'players': []}))));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Test Player').first); await tester.pumpAndSettle();
     expect(find.text('Oyuncu profili'), findsOneWidget); expect(find.text('Gol'), findsOneWidget); expect(find.text('7'), findsOneWidget);
