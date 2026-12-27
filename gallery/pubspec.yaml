@@ -149,7 +149,7 @@ dependencies:
   flutter_email_sender: 7.0.0
   audioplayers: 6.5.0
   html_unescape: 2.0.0
-  flutter_html: 3.0.0-beta.2
+  flutter_html: 3.0.0
   bottom_navy_bar: 6.1.0
   auto_size_text_pk: 3.0.0
   flutter_math_fork: 0.7.4

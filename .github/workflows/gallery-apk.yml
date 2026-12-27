@@ -41,12 +41,3 @@ jobs:
         run: |
           gh release create "gallery-${{ github.run_id }}" --target "${{ github.sha }}" --prerelease --title "Bundle Template Galerisi — tek APK" --notes "37 Flutter template kaynak kodu tek uygulamaya entegre edilmiştir. Harici APK kurulmaz. Galeriden şablon seçilir, aynı uygulama içinde açılır; Galeriye dön düğmesiyle diğer şablona geçilir. Test imzalı release derlemesidir. Gerçek servis, harita, ödeme ve hesap özellikleri API yapılandırması gerektirebilir."
           gh release upload "gallery-${{ github.run_id }}" gallery/Bundle-Template-Gallery.apk gallery/validation/status.json gallery/integration-manifest.json
-      - name: Upload diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: gallery-diagnostics
-          path: |
-            gallery/validation/
-            gallery/integration-manifest.json
-          retention-days: 14

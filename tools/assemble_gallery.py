@@ -125,7 +125,7 @@ def generate():
         dependencies[key] = value if isinstance(value, dict) else versions.get(key, value or 'any')
     # These represent genuine cross-template version conflicts. Migrate the one
     # v3 DottedBorder call rather than shipping incompatible widget constructors.
-    dependencies.update({'dotted_border': '2.1.0', 'go_router': '^15.0.0',
+    dependencies.update({'flutter_html': '3.0.0', 'dotted_border': '2.1.0', 'go_router': '^15.0.0',
                          'syncfusion_flutter_gauges': '^30.2.6',
                          'syncfusion_flutter_core': '^30.2.6',
                          'fluttertoast': '^8.2.12', 'get': '^4.7.2',
