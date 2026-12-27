@@ -212,6 +212,7 @@ def generate():
                  'publish_to': 'none', 'version': '1.0.0+1',
                  'environment': {'sdk': '>=3.9.0 <4.0.0'},
                  'dependencies': dependencies,
+                 'dependency_overrides': {'webview_flutter_android': '^4.3.4'},
                  'dev_dependencies': {'flutter_test': {'sdk': 'flutter'}},
                  'flutter': {'uses-material-design': True}}
     GALLERY.mkdir(exist_ok=True)

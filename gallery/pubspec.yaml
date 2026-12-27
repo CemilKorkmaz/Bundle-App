@@ -261,6 +261,8 @@ dependencies:
     path: ../.cache/gallery-packages/bundle_template_35
   bundle_template_36:
     path: ../.cache/gallery-packages/bundle_template_36
+dependency_overrides:
+  webview_flutter_android: ^4.3.4
 dev_dependencies:
   flutter_test:
     sdk: flutter
