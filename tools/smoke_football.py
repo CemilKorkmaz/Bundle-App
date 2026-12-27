@@ -1,0 +1,68 @@
+"""Install the release APK and check all navigation destinations on an emulator.
+
+This is a navigation/startup smoke test, not exhaustive real-match testing.
+"""
+import json
+from pathlib import Path
+import re
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+
+root = Path(__file__).resolve().parents[1] / 'football'
+output = root / 'validation'
+package = 'com.cemil.futbol_takip'
+
+def adb(*args, binary=False):
+    result = subprocess.run(['adb', *args], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=40)
+    return result.stdout if binary else result.stdout.decode(errors='replace')
+
+def ui():
+    adb('shell', 'uiautomator', 'dump', '/sdcard/football.xml')
+    return ET.fromstring(adb('shell', 'cat', '/sdcard/football.xml'))
+
+def text(node):
+    return node.attrib.get('text', '') + node.attrib.get('content-desc', '')
+
+def wait_for(needle):
+    end = time.monotonic() + 60
+    while time.monotonic() < end:
+        try:
+            nodes = list(ui().iter('node'))
+            if any(needle in text(n) for n in nodes):
+                return nodes
+        except (subprocess.SubprocessError, ET.ParseError):
+            pass
+        time.sleep(2)
+    raise RuntimeError('UI text not found: ' + needle)
+
+def tap(nodes, needle):
+    matches = [n for n in nodes if needle in text(n)]
+    if not matches:
+        raise RuntimeError('Navigation destination not found: ' + needle)
+    # Navigation bar is below any matching page content.
+    node = max(matches, key=lambda n: int(re.findall(r'\d+', n.attrib['bounds'])[1]))
+    x1, y1, x2, y2 = map(int, re.findall(r'\d+', node.attrib['bounds']))
+    adb('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2))
+
+report = {'physical_device_tested': False, 'emulator_navigation_smoke': False, 'screens': []}
+try:
+    adb('install', '-r', str(root / 'Futbol-Takip.apk'))
+    adb('logcat', '-c')
+    adb('shell', 'am', 'start', '-W', '-n', package + '/.MainActivity')
+    nodes = wait_for('Futbol Takip')
+    for index, (label, title) in enumerate([('Maçlar', 'Maç günü, her gün.'), ('Canlı', 'Oyun devam ediyor.'), ('Favoriler', 'Senin maçların.'), ('Ligler', 'Zirve yarışı.')]):
+        if index:
+            tap(nodes, label)
+        nodes = wait_for(title)
+        time.sleep(2)
+        (output / f'screen-{index}.png').write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
+        report['screens'].append(label)
+    logs = adb('logcat', '-d', '-s', 'AndroidRuntime:E', 'flutter:E')
+    (output / 'emulator.log').write_text(logs)
+    if 'FATAL EXCEPTION' in logs or 'Unhandled Exception' in logs:
+        raise RuntimeError(logs[-4000:])
+    report['emulator_navigation_smoke'] = True
+finally:
+    (output / 'emulator-smoke.json').write_text(json.dumps(report, indent=2, ensure_ascii=False))
+    print(json.dumps(report, indent=2, ensure_ascii=False))

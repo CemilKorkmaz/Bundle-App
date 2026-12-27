@@ -79,7 +79,7 @@ void main() {
     await tester.tap(find.text('Galatasaray')); await tester.pumpAndSettle();
     expect(find.text('Maç merkezi'), findsOneWidget);
     expect(find.text('Henüz olay yok'), findsOneWidget);
-    await tester.pageBack(); await tester.pumpAndSettle();
+    await tester.tap(find.byType(BackButton)); await tester.pumpAndSettle();
     await tester.tap(find.text('Favoriler')); await tester.pumpAndSettle();
     expect(find.text('Galatasaray'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());

@@ -37,9 +37,19 @@ jobs:
         run: python tools/check_football_feed.py
       - name: Resolve, analyze, test and build
         run: python tools/build_football.py
+      - name: Enable emulator acceleration
+        run: sudo chmod 666 /dev/kvm
+      - name: Install release and smoke-test navigation on Android
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          arch: x86_64
+          target: default
+          disable-animations: true
+          script: python tools/smoke_football.py
       - name: Publish APK without modifying gallery releases
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "futbol-takip-${{ github.run_id }}" --target "${{ github.sha }}" --prerelease --title "Futbol Takip v1.0 — Android APK" --notes "Car Rental şablonundan uyarlanmış bağımsız futbol takip uygulaması. Maçlar, canlı filtre, favoriler, lig puan durumları ve kaynağın sunduğu maç detayları. ESPN herkese açık veri uç noktaları kullanılır; resmi bağlantı yoktur ve veriler gecikebilir. Android 6.0+; test imzalı release APK. Tüm maçların cihaz üzerinde test edildiği anlamına gelmez. Mevcut 37 şablonlu galeri ve sürümleri korunmuştur."
-          gh release upload "futbol-takip-${{ github.run_id }}" football/Futbol-Takip.apk football/validation/status.json football/validation/provider-check.json
+          gh release upload "futbol-takip-${{ github.run_id }}" football/Futbol-Takip.apk football/validation/status.json football/validation/provider-check.json football/validation/emulator-smoke.json
