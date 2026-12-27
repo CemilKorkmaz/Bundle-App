@@ -1,4 +1,4 @@
-"""Run real Android widget-coordinate integration, then check the release APK."""
+"""Run offline Android widget-coordinate integration, then check the release APK."""
 from pathlib import Path
 import subprocess
 
@@ -11,5 +11,5 @@ if result.returncode:
     print(text)
     print('::error title=Football Android integration::' + text.replace('%', '%25').replace('\n', '%0A').replace('\r', '%0D'))
     raise SystemExit(result.returncode)
-print('Real Android league/team/player/theme integration passed', flush=True)
+print('Offline fictional league/team/player/theme integration passed', flush=True)
 subprocess.run(['python', 'tools/smoke_football.py'], cwd=root, check=True)

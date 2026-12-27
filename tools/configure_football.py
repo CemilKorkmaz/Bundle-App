@@ -4,7 +4,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1] / 'football/android'
 p = root / 'app/src/main/AndroidManifest.xml'
 s = p.read_text().replace('android:label="futbol_takip"', 'android:label="Futbol Takip"')
-s = s.replace('<application', '<uses-permission android:name="android.permission.INTERNET" />\n    <application', 1)
+# No network permission: the release is deliberately offline.
 p.write_text(s)
 p = root / 'app/build.gradle.kts'
 s = p.read_text().replace('minSdk = flutter.minSdkVersion', 'minSdk = maxOf(23, flutter.minSdkVersion)')

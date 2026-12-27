@@ -25,9 +25,9 @@ def text(node):
     return node.attrib.get('text', '') + node.attrib.get('content-desc', '')
 
 report = {'physical_device_tested': False, 'emulator_navigation_smoke': False,
-          'real_team_and_player_navigation': True, 'dark_mode_toggle': True,
+          'fictional_team_and_player_navigation': True, 'dark_mode_toggle': True,
           'theme_preference_native_disk_reload': True, 'theme_preference_app_rebuild': True,
-          'screens': ['Maçlar', 'Favoriler', 'Ligler', 'Takım merkezi', 'Oyuncu profili']}
+          'screens': ['Maçlar', 'Favoriler', 'Ligler', 'Kurgusal takım', 'Örnek oyuncu profili']}
 try:
     # The integration harness may clear app data when it exits. Verify the
     # actual release launches; theme persistence is checked via native reload
@@ -39,7 +39,7 @@ try:
     end = time.monotonic() + 60
     while time.monotonic() < end:
         labels = [text(n) for n in ui().iter('node')]
-        if any('Açık moda geç' in s or 'Koyu moda geç' in s for s in labels) and any('Maç günü, her gün.' in s for s in labels):
+        if any('Açık moda geç' in s or 'Koyu moda geç' in s for s in labels) and any('Maç örnekleri' in s for s in labels):
             break
         time.sleep(2)
     else:

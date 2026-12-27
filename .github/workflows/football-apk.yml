@@ -33,10 +33,8 @@ jobs:
           flutter create --no-pub --platforms=android --org com.cemil --project-name futbol_takip football
           rm -f football/test/widget_test.dart
           python tools/configure_football.py
-      - name: Check public data provider
+      - name: Audit offline content boundary
         run: python tools/check_football_feed.py
-      - name: Prepare attributed historical player values
-        run: python tools/prepare_football_values.py
       - name: Preserve test signing identity for subsequent APK updates
         uses: actions/cache@v4
         with:
@@ -58,5 +56,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "futbol-takip-${{ github.run_id }}" --target "${{ github.sha }}" --prerelease --title "Futbol Takip v1.1 — Android APK" --notes "Car Rental şablonundan uyarlanmış bağımsız futbol takip uygulaması. Genel günlük maç akışı, lig filtresi, canlı dakika, kalıcı koyu mod, takım kadroları, oyuncu profilleri ve sezon istatistikleri. Piyasa değerleri 06.07.2026 tarihli Transfermarkt-türevli arşivdir; canlı değer veya transfer bedeli değildir. ESPN herkese açık veri uç noktaları kullanılır; resmi bağlantı yoktur ve veriler gecikebilir. Android 6.0+; test imzalı release APK. Tüm maçların cihaz üzerinde test edildiği anlamına gelmez. Mevcut 37 şablonlu galeri ve sürümleri korunmuştur."
+          gh release create "futbol-takip-${{ github.run_id }}" --target "${{ github.sha }}" --prerelease --title "Futbol Takip v1.2 — çevrimdışı kurgusal demo" --notes "Özgün arayüz ve kurgusal örnek içerik. Canlı veri hizmeti değildir. Dış spor verisi, piyasa değeri arşivi, takım logoları, oyuncu fotoğrafları ve lisansı doğrulanmamış Car Rental kodu bu APK'dan çıkarılmıştır. İlk açılışta eski sağlayıcı önbelleği ve gerçek maç favorileri silinir; tema tercihi korunur. İnternet izni bulunmaz. Bu teknik temizlik sıfır hukuki risk garantisi değildir; gerçek veri yayını için kullanım hakları ayrıca doğrulanmalıdır. Android test imzalı APK. Önceki galeri çalışması değişmedi."
           gh release upload "futbol-takip-${{ github.run_id }}" football/Futbol-Takip.apk football/validation/status.json football/validation/provider-check.json football/validation/emulator-smoke.json
