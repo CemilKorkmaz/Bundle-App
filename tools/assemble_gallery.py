@@ -191,7 +191,9 @@ def generate():
             text = text.replace('GetStorage.init()', f"GetStorage.init('{name}')")
             text = remove_dotted_options(text)
             if app['id'] == 'flutter_pet_shop_20_8_25' and path.name == 'CountryCodePicker.dart':
-                text = text.replace('showCountryOnly: widget.showCountryOnly,', 'hideHeaderText: false,\n                showCountryOnly: widget.showCountryOnly,')
+                # The archive already ships its own compatible dialog. Use it
+                # instead of an internal constructor from the newer dependency.
+                text = text.replace("import 'package:country_code_picker/country_code_picker.dart';", "import 'package:country_code_picker/country_code_picker.dart' hide SelectionDialog;\nimport 'SelectionDialog.dart';")
             # Do not launch nested engines, external APKs or an Android installer.
             # The real template main() mounts its widget inside the gallery shell.
             uses_runtime = bool(re.search(r'\brunApp\s*\(|\bexit\(0\)|SystemNavigator\.pop|invokeMethod\([\'\"]SystemNavigator.pop', text))
