@@ -289,6 +289,8 @@ kotlin.compiler.execution.strategy=in-process
 android.useAndroidX=true
 android.enableJetifier=false
 ''')
+    for activity in (directory / 'app/src/main/kotlin').rglob('MainActivity.kt'):
+        activity.write_text(re.sub(r'^package\s+[\w.]+', 'package com.cemil.bundle.gallery', activity.read_text(), flags=re.M))
     manifest = directory / 'app/src/main/AndroidManifest.xml'
     text = manifest.read_text().replace('android:label="bundle_gallery"', 'android:label="Bundle Galeri"')
     permissions = ['INTERNET', 'ACCESS_NETWORK_STATE', 'CAMERA', 'RECORD_AUDIO', 'ACCESS_FINE_LOCATION', 'ACCESS_COARSE_LOCATION', 'POST_NOTIFICATIONS', 'VIBRATE']
