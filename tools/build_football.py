@@ -16,7 +16,24 @@ for name, args in [
     ('apk', ['flutter', 'build', 'apk', '--release', '--no-pub']),
 ]:
     with (output / f'{name}.log').open('w') as log:
-        result = subprocess.run(args, cwd=root, stdout=log, stderr=subprocess.STDOUT)
+        if name == 'apk':
+            # Flutter 3.35 can leave the integration-test-only Android plugin
+            # in GeneratedPluginRegistrant while excluding it from release
+            # Gradle dependencies. Keep it out of the production pub graph,
+            # then restore the test graph for the emulator integration step.
+            spec = root / 'pubspec.yaml'
+            full_spec = spec.read_text()
+            spec.write_text(full_spec.replace('  integration_test:\n    sdk: flutter\n', ''))
+            try:
+                deps = subprocess.run(['flutter', 'pub', 'get'], cwd=root, stdout=log, stderr=subprocess.STDOUT)
+                result = deps if deps.returncode else subprocess.run(args, cwd=root, stdout=log, stderr=subprocess.STDOUT)
+            finally:
+                spec.write_text(full_spec)
+                restored = subprocess.run(['flutter', 'pub', 'get'], cwd=root, stdout=log, stderr=subprocess.STDOUT)
+            if restored.returncode and not result.returncode:
+                result = restored
+        else:
+            result = subprocess.run(args, cwd=root, stdout=log, stderr=subprocess.STDOUT)
     status['stages'][name] = result.returncode
     (output / 'status.json').write_text(json.dumps(status, indent=2))
     if result.returncode:
