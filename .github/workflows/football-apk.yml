@@ -37,6 +37,11 @@ jobs:
         run: python tools/check_football_feed.py
       - name: Prepare attributed historical player values
         run: python tools/prepare_football_values.py
+      - name: Preserve test signing identity for subsequent APK updates
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: futbol-takip-test-signing-v1
       - name: Resolve, analyze, test and build
         run: python tools/build_football.py
       - name: Enable emulator acceleration

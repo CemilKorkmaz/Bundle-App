@@ -148,6 +148,8 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
   testWidgets('Team players open an internet-loaded season statistics profile', (tester) async {
+    // Asset I/O uses the real event loop, not widget-test fake time.
+    await tester.runAsync(() async { await PlayerValues.load(); });
     final api = FootballApi(prefs, client: MockClient((request) async => http.Response(jsonEncode(
       request.url.path.endsWith('/roster') ? {'athletes': [{'id':'1', 'displayName':'Test Player', 'position':{'displayName':'Forward'}}]} :
       {'statistics': {'names':['totalGoals'], 'displayNames':['Goals'], 'splits':[{'displayName':'2026 Super Lig', 'stats':['7']}]}}), 200)));

@@ -56,3 +56,7 @@ GitHub Actions: **Futbol Takip APK**. Gerçek sağlayıcı sözleşme kontrolü,
 - Kadro/oyuncu istatistikleri ESPN'den açılışta çekilir; bağlantı kesilirse tarihli önbellek kullanılır.
 
 Yeni hazırlık adımı: `python tools/prepare_football_values.py` (build öncesi). Kaynak: https://github.com/dcaribou/transfermarkt-datasets . Kaynak proje lisansı CC0-1.0 olsa da ticari yayından önce veri kullanım haklarını ayrıca değerlendirin.
+
+### Test APK güncellemeleri
+
+Yeni derlemeler için geliştirme imzası Actions önbelleğinde korunur. Önbellek kalıcı üretim anahtarı deposu değildir; silinir/sona ererse test imzası değişebilir. v1.0 önceki geçici runner anahtarıyla imzalanmıştır; v1.1 kurulumu için önce eski sürümü kaldırmak gerekebilir. Kaldırma yerel favorileri ve tercihleri siler. Üretim yayını için ayrı kalıcı, güvenli imzalama yapılandırılmalıdır.
