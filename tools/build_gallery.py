@@ -27,7 +27,7 @@ def main():
         if code:
             text = (output / (name + '.log')).read_text()
             print(text[-16000:])
-            errors = [line for line in text.splitlines() if 'error' in line.lower() or 'Error:' in line or 'Because ' in line or 'depends on' in line or 'version solving' in line or 'What went wrong' in line]
+            errors = [line for line in text.splitlines() if 'error' in line.lower() or 'Error:' in line or 'Because ' in line or 'depends on' in line or 'version solving' in line or 'What went wrong' in line or line.startswith('e:') or 'Caused by:' in line or 'metadata' in line]
             message = ('\n'.join(errors)[:4000] + '\n' + text[-1800:]).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
             print(f'::error title={name}::{message}', flush=True)
         return code

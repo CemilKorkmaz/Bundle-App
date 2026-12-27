@@ -228,7 +228,11 @@ def generate():
                  'publish_to': 'none', 'version': '1.0.0+1',
                  'environment': {'sdk': '>=3.9.0 <4.0.0'},
                  'dependencies': dependencies,
-                 'dependency_overrides': {'webview_flutter_android': '4.3.5', 'location_platform_interface': '6.0.0'},
+                 'dependency_overrides': {'webview_flutter_android': '4.3.5', 'location_platform_interface': '6.0.0',
+                                          'google_maps_flutter_android': '2.14.10',
+                                          'google_maps_flutter_platform_interface': '2.9.5',
+                                          'google_maps_flutter_ios': '2.13.1',
+                                          'google_maps_flutter_web': '0.5.10'},
                  'dev_dependencies': {'flutter_test': {'sdk': 'flutter'}},
                  'flutter': {'uses-material-design': True}}
     GALLERY.mkdir(exist_ok=True)

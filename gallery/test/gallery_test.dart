@@ -30,7 +30,7 @@ void main() {
     expect(find.text('37 DEMO'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'Car Rental');
     await tester.pumpAndSettle();
-    expect(find.text('Car Rental'), findsOneWidget);
+    expect(find.byWidgetPredicate((widget) => widget is Text && widget.data == 'Car Rental'), findsOneWidget);
     expect(find.text('1 şablon keşfet'), findsOneWidget);
   });
 }
