@@ -1,0 +1,60 @@
+name: Futbol Takip APK
+on:
+  push:
+    branches: [arena/de3343cd-bundle-app]
+    paths: ['football/**', 'tools/*football*.py', '.github/workflows/football-apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: football-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.35.1'
+          channel: stable
+          cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Configure independent football application
+        run: |
+          pip install Pillow
+          flutter create --no-pub --platforms=android --org com.cemil --project-name futbol_takip football
+          rm -f football/test/widget_test.dart
+          python tools/configure_football.py
+      - name: Audit offline content boundary
+        run: python tools/check_football_feed.py
+      - name: Preserve test signing identity for subsequent APK updates
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: futbol-takip-test-signing-v1
+      - name: Resolve, analyze, test and build
+        run: python tools/build_football.py
+      - name: Enable emulator acceleration
+        run: sudo chmod 666 /dev/kvm
+      - name: Install release and smoke-test navigation on Android
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          arch: x86_64
+          target: default
+          disable-animations: true
+          script: python tools/test_football_device.py
+      - name: Publish APK without modifying gallery releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "futbol-takip-${{ github.run_id }}" --target "${{ github.sha }}" --prerelease --title "Futbol Takip v1.2 — çevrimdışı kurgusal demo" --notes "Özgün arayüz ve kurgusal örnek içerik. Canlı veri hizmeti değildir. Dış spor verisi, piyasa değeri arşivi, takım logoları, oyuncu fotoğrafları ve lisansı doğrulanmamış Car Rental kodu bu APK'dan çıkarılmıştır. İlk açılışta eski sağlayıcı önbelleği ve gerçek maç favorileri silinir; tema tercihi korunur. İnternet izni bulunmaz. Bu teknik temizlik sıfır hukuki risk garantisi değildir; gerçek veri yayını için kullanım hakları ayrıca doğrulanmalıdır. Android test imzalı APK. Önceki galeri çalışması değişmedi."
+          gh release upload "futbol-takip-${{ github.run_id }}" football/Futbol-Takip.apk football/validation/status.json football/validation/provider-check.json football/validation/emulator-smoke.json

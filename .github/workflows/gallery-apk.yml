@@ -1,0 +1,43 @@
+name: Single APK Template Gallery
+on:
+  push:
+    branches: [arena/de3343cd-bundle-app]
+    paths: ['gallery/**', 'tools/*gallery*.py', '.github/workflows/gallery-apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: source-gallery-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gallery:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.35.1'
+          channel: stable
+          cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Assemble 37 original source projects into one host
+        run: |
+          pip install 'PyYAML>=6,<7'
+          flutter create --no-pub --platforms=android --org com.cemil.bundle --project-name bundle_gallery gallery
+          python tools/assemble_gallery.py --android
+      - name: Resolve dependencies, test gallery and build one APK
+        run: python tools/build_gallery.py
+      - name: Publish single gallery APK
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "gallery-${{ github.run_id }}" --target "${{ github.sha }}" --prerelease --title "Bundle Template Galerisi — tek APK" --notes "37 Flutter template kaynak kodu tek uygulamaya entegre edilmiştir. Harici APK kurulmaz. Galeriden şablon seçilir, aynı uygulama içinde açılır; Galeriye dön düğmesiyle diğer şablona geçilir. Test imzalı release derlemesidir. Gerçek servis, harita, ödeme ve hesap özellikleri API yapılandırması gerektirebilir."
+          gh release upload "gallery-${{ github.run_id }}" gallery/Bundle-Template-Gallery.apk gallery/validation/status.json gallery/integration-manifest.json
