@@ -48,6 +48,13 @@ void main() {
     await waitFor(find.byTooltip('Açık moda geç'));
     expect(prefs.getBool('football.dark'), true);
     expect(Theme.of(tester.element(find.byType(app.Scoreboard))).brightness, Brightness.dark);
+    // Verify native disk storage, then rebuild the application from its saved
+    // preference. The Flutter integration harness may clear app data on exit.
+    await prefs.reload();
+    expect(prefs.getBool('football.dark'), true);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await app.main();
+    await waitFor(find.byTooltip('Açık moda geç'));
     // Dispose the polling timer and HTTP client before integration-test teardown.
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(milliseconds: 500));
