@@ -33,10 +33,11 @@ class Fixture {
         home = _team(raw, 'home', 'displayName'), away = _team(raw, 'away', 'displayName'),
         homeLogo = _team(raw, 'home', 'logo'), awayLogo = _team(raw, 'away', 'logo'),
         homeScore = _score(raw, 'home'), awayScore = _score(raw, 'away'),
-        state = str(obj(obj(raw['status'])['type'])['state']),
-        detail = str(obj(obj(raw['status'])['type'])['shortDetail']),
+        state = str(obj(_status(raw)['type'])['state']),
+        detail = str(obj(_status(raw)['type'])['shortDetail']),
         venue = str(obj(_competition(raw)['venue'])['fullName']),
-        kickoff = (DateTime.tryParse(str(raw['date'])) ?? DateTime.fromMillisecondsSinceEpoch(0)).toLocal();
+        kickoff = (DateTime.tryParse(str(raw['date'] ?? _competition(raw)['date'])) ?? DateTime.fromMillisecondsSinceEpoch(0)).toLocal();
+  static Map<String, dynamic> _status(Map<String, dynamic> r) => obj(r['status'] ?? _competition(r)['status']);
   static Map<String, dynamic> _competition(Map<String, dynamic> r) => obj(arr(r['competitions']).firstOrNull);
   static Map<String, dynamic> _competitor(Map<String, dynamic> r, String side) => obj(arr(_competition(r)['competitors']).where((e) => obj(e)['homeAway'] == side).firstOrNull);
   static String _team(Map<String, dynamic> r, String side, String key) => str(obj(_competitor(r, side)['team'])[key], key == 'displayName' ? 'Takım bilgisi yok' : '');
@@ -46,7 +47,7 @@ class Fixture {
   }
   bool get live => state == 'in';
   String get status {
-    final name = str(obj(obj(raw['status'])['type'])['name']);
+    final name = str(obj(_status(raw)['type'])['name']);
     if (name.contains('POSTPONED')) return 'Ertelendi';
     if (name.contains('CANCELED')) return 'İptal';
     if (name.contains('SUSPENDED')) return 'Durduruldu';

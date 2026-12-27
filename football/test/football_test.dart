@@ -26,6 +26,15 @@ void main() {
     expect(fixture.score, '2 : 1'); expect(fixture.live, true);
     expect(Fixture(event(state: 'pre'), 'tur.1').score, '– : –');
   });
+  test('Summary headers inherit competition status and kickoff', () {
+    final summary = event();
+    final competition = obj(arr(summary['competitions']).first);
+    competition['status'] = summary.remove('status');
+    competition['date'] = summary.remove('date');
+    summary['competitions'] = [competition];
+    final fixture = Fixture(summary, 'tur.1');
+    expect(fixture.live, true); expect(fixture.kickoff.year, 2026);
+  });
   test('Favorites persist, update and remove without erasing other preferences', () async {
     await prefs.setString('other', 'preserved');
     final favorites = Favorites(prefs), fixture = Fixture(event(), 'tur.1');
