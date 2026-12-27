@@ -12,3 +12,13 @@ __pycache__/
 /gallery/.idea/
 /gallery/vendor/
 /gallery/test/widget_test.dart
+/football/android/
+/football/build/
+/football/.dart_tool/
+/football/.flutter-plugins-dependencies
+/football/.metadata
+/football/*.iml
+/football/.idea/
+/football/validation/
+/football/*.apk
+/football/test/widget_test.dart

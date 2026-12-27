@@ -1,0 +1,47 @@
+# Futbol Takip
+
+Car Rental şablonundan uyarlanmış, galeri uygulamasından **ayrı** Flutter uygulaması.
+Paket: `com.cemil.futbol_takip`. Galeri, kaynak ZIP dosyaları ve eski Releases çıktıları korunur.
+
+## Car Rental'dan neler kullanıldı?
+
+- `lib/template/car_rental_theme.dart`: ZIP içindeki gerçek `flutter_flow_theme.dart` sınıfları, renk paleti ve tipografi; font indirme bağımlılığı offline-safe `TextStyle` ile değiştirildi.
+- `lib/template/rental_card.dart`: `CarComponetWidget` kartının 12px köşesi, gölgesi, iç boşluğu ve dokunulabilir yapısı; `HomeWidget` açık kırmızı başlığı ve 24px alt köşeleri futbol ekranlarına uyarlandı.
+- Araç kataloğu → maç listesi; marka filtreleri → ligler; araç detayı → maç merkezi; favoriler → kaydedilmiş maçlar. Araç kiralama ödeme/giriş akışları bu uygulamanın parçası değildir.
+
+## İşlevler
+
+- Sekiz lig/organizasyon, tarih seçimi, takım araması, seçili ligde canlı maç filtresi.
+- ESPN'in sağladığı skorlar, maç durumu, saat ve stat bilgisi.
+- Kalıcı favoriler, manuel sonuç yenileme; maç olayları, istatistik ve kadro (sağlayıcıda mevcutsa).
+- Lig puan durumu, yatay kaydırılabilir tam tablo.
+- Ön planda bugünün maçlarına 60 saniyelik yenileme; pull-to-refresh.
+- Son 40 sorguya kadar disk önbelleği. Çevrimdışı veriler güncelleme tarihi ve uyarıyla gösterilir. Uydurma/demo skor yoktur.
+- Favoriler eklenme anındaki maç bilgisini saklar; Favoriler ekranından aşağı çekerek yenilenir. Bildirim veya arka plan canlı takip yoktur.
+
+## Veri kaynağı ve sınırlar
+
+Anahtar gerektirmeyen, **resmi entegrasyon garantisi olmayan** ESPN herkese açık uç noktaları:
+
+- `https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/scoreboard?dates=YYYYMMDD`
+- `https://site.api.espn.com/apis/v2/sports/soccer/{league}/standings`
+- `https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/summary?event={id}`
+
+ESPN veya Maçkolik ile resmi bağlantı yoktur. Servis değişebilir, erişimi kısıtlayabilir veya eksik/gecikmeli veri sunabilir. Türkiye ligi kapsamı ve geçmiş/gelecek sezonlar garanti edilmez. Boş/eksik kadro ve istatistik açık durum mesajıyla gösterilir. Canlı filtresi, **seçilen lig ve tarihe** uygulanır; dünyadaki tüm maçları taramaz. Saatler cihazın yerel saatine dönüştürülür. Yayın/üretim kullanımı öncesi veri lisanslama şartları ayrıca incelenmelidir.
+
+## Derleme
+
+Flutter 3.35.1, JDK17, Android SDK, Python/Pillow gerekir:
+
+```sh
+flutter create --no-pub --platforms=android --org com.cemil --project-name futbol_takip football
+rm -f football/test/widget_test.dart
+pip install Pillow
+python tools/configure_football.py
+python tools/check_football_feed.py
+python tools/build_football.py
+```
+
+Çıktı: `football/Futbol-Takip.apk`. Android 6.0+; geliştirme/test imzalı release. Play Store üretim imzası değildir.
+
+GitHub Actions: **Futbol Takip APK**. Gerçek sağlayıcı sözleşme kontrolü, Flutter analyze, birim/widget testleri ve APK derlemesi başarılı olmadan yayımlanmaz. Bunlar bütün akışların fiziksel cihazda test edildiği anlamına gelmez. Raporlar APK ile aynı sürümde yayımlanır.
