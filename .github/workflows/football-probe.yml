@@ -1,5 +1,8 @@
 name: Football provider contracts
 on:
+  push:
+    branches: [arena/de3343cd-bundle-app]
+    paths: ['tools/probe_football.py', '.github/workflows/football-probe.yml']
   workflow_dispatch:
 permissions:
   contents: read
