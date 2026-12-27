@@ -42,7 +42,8 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await waitFor(find.text('Takım merkezi'));
     await tester.tap(find.byType(BackButton));
-    await waitFor(find.text('Zirve yarışı.'));
+    // The league header can be outside the viewport after ensureVisible(team).
+    await waitFor(find.byTooltip('Koyu moda geç'));
     await tester.tap(find.byTooltip('Koyu moda geç'));
     await waitFor(find.byTooltip('Açık moda geç'));
     expect(prefs.getBool('football.dark'), true);
