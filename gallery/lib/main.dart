@@ -59,7 +59,7 @@ class _BundleGalleryState extends State<BundleGallery> {
     setState(() { selected = template; content = null; error = null; });
     // Dispose the old Navigator/controllers before starting another GetMaterialApp.
     await WidgetsBinding.instance.endOfFrame;
-    await Get.reset();
+    Get.reset();
     if (!mounted || generation != token) return;
     runZonedGuarded(() {
       template.launch();
@@ -79,7 +79,7 @@ class _BundleGalleryState extends State<BundleGallery> {
     generation++;
     setState(() { selected = null; content = null; error = null; });
     await WidgetsBinding.instance.endOfFrame;
-    await Get.reset();
+    Get.reset();
     await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.dark);
   }

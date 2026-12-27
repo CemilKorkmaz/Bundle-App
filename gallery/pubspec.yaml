@@ -262,7 +262,8 @@ dependencies:
   bundle_template_36:
     path: ../.cache/gallery-packages/bundle_template_36
 dependency_overrides:
-  webview_flutter_android: ^4.3.4
+  webview_flutter_android: 4.3.5
+  location_platform_interface: 6.0.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
