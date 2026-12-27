@@ -14,7 +14,10 @@ void main() {
     Future<void> waitFor(Finder target) async {
       for (var i = 0; i < 180; i++) {
         await tester.pump(const Duration(milliseconds: 300));
-        if (target.evaluate().isNotEmpty) return;
+        if (target.evaluate().isNotEmpty) {
+          await tester.pump(const Duration(milliseconds: 500));
+          return;
+        }
       }
       throw TestFailure('Device UI did not reach: $target');
     }
