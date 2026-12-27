@@ -116,7 +116,10 @@ def generate():
         lock = yaml.safe_load((source / 'pubspec.lock').read_text()) if (source / 'pubspec.lock').exists() else {}
         for key, value in spec.get('dependencies', {}).items():
             direct[key] = value
-            locked = lock.get('packages', {}).get(key, {}).get('version')
+        # Generated apps pin platform interfaces directly. Their newest required
+        # versions may only appear transitively in another template's lockfile.
+        for key, package in lock.get('packages', {}).items():
+            locked = package.get('version')
             if locked and (key not in versions or version_key(locked) > version_key(versions[key])):
                 versions[key] = locked
         specs.append((app, source, spec))
@@ -184,7 +187,11 @@ def generate():
             text = remove_dotted_options(text)
             # Do not launch nested engines, external APKs or an Android installer.
             # The real template main() mounts its widget inside the gallery shell.
-            if re.search(r'\brunApp\s*\(', text):
+            uses_runtime = bool(re.search(r'\brunApp\s*\(|\bexit\(0\)|SystemNavigator\.pop|invokeMethod\([\'\"]SystemNavigator.pop', text))
+            text = text.replace('exit(0)', 'bundle_runtime.exitTemplate()')
+            text = text.replace('SystemNavigator.pop', 'bundle_runtime.returnToGallery')
+            text = re.sub(r'''SystemChannels\.platform\.invokeMethod\(['"]bundle_runtime\.returnToGallery['"]\)''', 'bundle_runtime.returnToGallery()', text)
+            if uses_runtime:
                 text = re.sub(r'\brunApp\s*\(', f"bundle_runtime.mountTemplate('{name}', ", text)
                 text = "import 'package:bundle_runtime/runtime.dart' as bundle_runtime;\n" + text
             path.write_text(text)

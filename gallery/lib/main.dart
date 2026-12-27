@@ -9,6 +9,10 @@ import 'template_entry.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  final previousErrorHandler = FlutterError.onError;
+  FlutterError.onError = (details) {
+    if (details.exception is! runtime.TemplateExit) previousErrorHandler?.call(details);
+  };
   runApp(const BundleGallery());
 }
 
@@ -35,6 +39,7 @@ class _BundleGalleryState extends State<BundleGallery> {
   @override
   void initState() {
     super.initState();
+    runtime.onReturnToGallery = home;
     runtime.onTemplateMounted = (id, widget) {
       if (mounted && selected?.id == id) setState(() { content = widget; error = null; });
     };
@@ -59,6 +64,7 @@ class _BundleGalleryState extends State<BundleGallery> {
     runZonedGuarded(() {
       template.launch();
     }, (exception, stack) {
+      if (exception is runtime.TemplateExit) return;
       debugPrint('Template ${template.id}: $exception\n$stack');
       if (mounted && generation == token) setState(() => error = exception.toString());
     });
@@ -81,6 +87,7 @@ class _BundleGalleryState extends State<BundleGallery> {
   @override
   void dispose() {
     runtime.onTemplateMounted = null;
+    runtime.onReturnToGallery = null;
     super.dispose();
   }
 
