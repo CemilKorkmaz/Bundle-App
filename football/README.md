@@ -11,7 +11,7 @@ Paket: `com.cemil.futbol_takip`. Galeri, kaynak ZIP dosyaları ve eski Releases 
 
 ## İşlevler
 
-- Sekiz lig/organizasyon, tarih seçimi, takım araması, seçili ligde canlı maç filtresi.
+- Genel günlük maç listesi, sekiz lig/organizasyon filtresi, tarih seçimi ve takım araması. Oynanan maçlarda dakika ve CANLI etiketi.
 - ESPN'in sağladığı skorlar, maç durumu, saat ve stat bilgisi.
 - Kalıcı favoriler, manuel sonuç yenileme; maç olayları, istatistik ve kadro (sağlayıcıda mevcutsa).
 - Lig puan durumu, yatay kaydırılabilir tam tablo.
@@ -27,7 +27,7 @@ Anahtar gerektirmeyen, **resmi entegrasyon garantisi olmayan** ESPN herkese aç�
 - `https://site.api.espn.com/apis/v2/sports/soccer/{league}/standings`
 - `https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/summary?event={id}`
 
-ESPN veya Maçkolik ile resmi bağlantı yoktur. Servis değişebilir, erişimi kısıtlayabilir veya eksik/gecikmeli veri sunabilir. Türkiye ligi kapsamı ve geçmiş/gelecek sezonlar garanti edilmez. Boş/eksik kadro ve istatistik açık durum mesajıyla gösterilir. Canlı filtresi, **seçilen lig ve tarihe** uygulanır; dünyadaki tüm maçları taramaz. Saatler cihazın yerel saatine dönüştürülür. Yayın/üretim kullanımı öncesi veri lisanslama şartları ayrıca incelenmelidir.
+ESPN veya Maçkolik ile resmi bağlantı yoktur. Servis değişebilir, erişimi kısıtlayabilir veya eksik/gecikmeli veri sunabilir. Türkiye ligi kapsamı ve geçmiş/gelecek sezonlar garanti edilmez. Boş/eksik kadro ve istatistik açık durum mesajıyla gösterilir. Genel akış ESPN kapsamındaki maçları listeler; dünyadaki tüm amatör/profesyonel maçların eksiksizliği garanti edilmez. Saatler cihazın yerel saatine dönüştürülür. Yayın/üretim kullanımı öncesi veri lisanslama şartları ayrıca incelenmelidir.
 
 ## Derleme
 
@@ -39,6 +39,7 @@ rm -f football/test/widget_test.dart
 pip install Pillow
 python tools/configure_football.py
 python tools/check_football_feed.py
+python tools/prepare_football_values.py
 python tools/build_football.py
 ```
 

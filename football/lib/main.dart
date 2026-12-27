@@ -137,15 +137,16 @@ class _ScoreboardState extends State<Scoreboard> with WidgetsBindingObserver {
       firstDate: DateTime(today.year - 5), lastDate: DateTime(today.year + 2));
     if (picked != null) { setState(() { date = picked; feed = null; }); refresh(); }
   }
-  void about() => showModalBottomSheet(context: context, showDragHandle: true,
-    builder: (context) => SafeArea(child: Padding(padding: EdgeInsets.fromLTRB(24, 0, 24, 30),
+  void about() => showModalBottomSheet(context: context, showDragHandle: true, isScrollControlled: true,
+    constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .85),
+    builder: (context) => SafeArea(child: SingleChildScrollView(child: Padding(padding: EdgeInsets.fromLTRB(24, 0, 24, 30),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('Futbol Takip', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
         SizedBox(height: 12), Text('Car Rental şablonundan uyarlanmıştır.\nSürüm 1.1.0 · Bağımsız futbol takip uygulaması.'),
         SizedBox(height: 16), Text('İstatistikler: ESPN. Piyasa değerleri: 06.07.2026 tarihli Transfermarkt-türevli dcaribou arşivi; güncel değildir.\n\nVeri kaynağı: ESPN’in herkese açık futbol uç noktaları. ESPN veya Maçkolik ile resmi bir bağlantı yoktur. Veriler gecikebilir; tüm lig, kadro ve istatistikler sunulmayabilir.'),
         SizedBox(height: 12), Text('Maçlar açılışta genel listelenir, lig seçimi filtreler. Bugünün maçları ön planda 60 saniyede bir kontrol edilir. Favoriler manuel yenilenir; arka plan bildirimi gönderilmez. Çevrimdışı sonuçlar son kayıt zamanı ile işaretlenir.'),
         SizedBox(height: 12), SelectableText('https://site.api.espn.com'),
-      ]))));
+      ])))));
   @override
   Widget build(BuildContext context) {
     final favoritesTab = tab == 1;
@@ -235,7 +236,7 @@ class MatchCard extends StatelessWidget {
       IconButton(tooltip: favorite ? 'Favorilerden çıkar' : 'Favorilere ekle', constraints: BoxConstraints(minWidth: 44, minHeight: 44),
         onPressed: onFavorite, icon: Icon(favorite ? Icons.star : Icons.star_border, color: favorite ? red : Theme.of(context).colorScheme.onSurfaceVariant, size: 21))]),
     Padding(padding: EdgeInsets.only(bottom: 12), child: Row(children: [
-      const TeamLogo(match.homeLogo), SizedBox(width: 8), Expanded(child: Text(match.home, style: TextStyle(fontWeight: FontWeight.w600), maxLines: 2)),
+      TeamLogo(match.homeLogo), SizedBox(width: 8), Expanded(child: Text(match.home, style: TextStyle(fontWeight: FontWeight.w600), maxLines: 2)),
       Padding(padding: EdgeInsets.symmetric(horizontal: 10), child: Text(match.score, style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800))),
       Expanded(child: Text(match.away, textAlign: TextAlign.end, style: TextStyle(fontWeight: FontWeight.w600), maxLines: 2)), SizedBox(width: 8), TeamLogo(match.awayLogo),
     ])),
@@ -354,7 +355,7 @@ class _MatchDetailState extends State<MatchDetail> {
             return RentalCard(child: ListTile(contentPadding: EdgeInsets.zero, leading: Text(str(obj(e['clock'])['displayValue'], '•'), style: TextStyle(color: red, fontWeight: FontWeight.w800)),
               title: Text(str(obj(e['type'])['text'], str(e['text'], 'Maç olayı'))), subtitle: people.isEmpty ? null : Text(people)));
           }),
-          const StatisticsView(teams: teams), LineupsView(players: arr(box['players'])),
+          StatisticsView(teams: teams), LineupsView(players: arr(box['players'])),
         ])),
       ]),
     ));
